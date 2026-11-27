@@ -1,8 +1,23 @@
 import { Link } from "react-router";
-
 import "../../styles/home.css";
 
+import useHomeMotion from "../../hooks/useHomeMotion";
+import useHomeCarousel from "../../hooks/useHomeCarousel";
+
 export default function HomePage() {
+  const { manuallyPaused, setManuallyPaused, prefersReducedMotion } =
+    useHomeMotion();
+
+  const {
+    trackRef,
+    controlsVisible,
+    previousDisabled,
+    nextDisabled,
+    status,
+    slide,
+    handleTrackKeyDown,
+  } = useHomeCarousel(prefersReducedMotion);
+
   return (
     <>
       {/* Home page SVG icons and sections go here */}
@@ -63,12 +78,12 @@ export default function HomePage() {
               forward.
             </p>
             <div className="home-actions">
-              <a className="home-button home-button-primary" to="/services">
+              <Link className="home-button home-button-primary" to="/services">
                 Explore Our Services
                 <svg aria-hidden="true">
                   <use href="#icon-diagonal" />
                 </svg>
-              </a>
+              </Link>
               <Link className="home-text-link" to="/academy">
                 Discover TEN Academy
                 <svg aria-hidden="true">
@@ -92,11 +107,11 @@ export default function HomePage() {
             <svg className="home-network-art" viewBox="0 0 640 640" fill="none">
               <defs>
                 <radialGradient id="sphere-fill" cx=".35" cy=".25" r=".8">
-                  <stop stopColor="var(--home-blue)" stop-opacity=".55" />
+                  <stop stopColor="var(--home-blue)" stopOpacity=".55" />
                   <stop
                     offset=".55"
                     stopColor="var(--home-navy-light)"
-                    stop-opacity=".7"
+                    stopOpacity=".7"
                   />
                   <stop offset="1" stopColor="var(--home-navy)" />
                 </radialGradient>
@@ -108,17 +123,17 @@ export default function HomePage() {
                   y2="100"
                   gradientUnits="userSpaceOnUse"
                 >
-                  <stop stopColor="var(--home-navy-light)" stop-opacity="0" />
+                  <stop stopColor="var(--home-navy-light)" stopOpacity="0" />
                   <stop offset=".45" stopColor="var(--home-cyan)" />
                   <stop offset=".75" stopColor="var(--home-white)" />
                   <stop
                     offset="1"
                     stopColor="var(--home-blue)"
-                    stop-Opacity=".15"
+                    stopOpacity=".15"
                   />
                 </linearGradient>
                 <radialGradient id="sphere-halo">
-                  <stop stopColor="var(--home-cyan)" stop-opacity=".19" />
+                  <stop stopColor="var(--home-cyan)" stopOpacity=".19" />
                   <stop
                     offset="1"
                     stopColor="var(--home-cyan)"
@@ -136,8 +151,8 @@ export default function HomePage() {
                   cy="320"
                   r="275"
                   stroke="var(--home-cyan)"
-                  stroke-opacity=".15"
-                  stroke-dasharray="2 10"
+                  strokeOpacity=".15"
+                  strokeDasharray="2 10"
                 />
                 <circle cx="320" cy="45" r="4" fill="var(--home-cyan)" />
                 <circle cx="320" cy="595" r="3" fill="var(--home-cyan)" />
@@ -147,7 +162,7 @@ export default function HomePage() {
                 cy="320"
                 r="235"
                 stroke="var(--home-cyan)"
-                stroke-opacity=".12"
+                strokeOpacity=".12"
               />
               <circle
                 cx="320"
@@ -155,13 +170,13 @@ export default function HomePage() {
                 r="185"
                 fill="url(#sphere-fill)"
                 stroke="var(--home-cyan)"
-                stroke-opacity=".6"
+                strokeOpacity=".6"
               />
               <g
-                clip-path="url(#sphere-clip)"
+                clipPath="url(#sphere-clip)"
                 stroke="var(--home-cyan)"
-                stroke-opacity=".23"
-                stroke-width=".8"
+                strokeOpacity=".23"
+                strokeWidth=".8"
               >
                 <ellipse cx="320" cy="320" rx="52" ry="185" />
                 <ellipse cx="320" cy="320" rx="112" ry="185" />
@@ -172,18 +187,18 @@ export default function HomePage() {
                 <path d="M135 320h370M320 135v370" />
                 <path
                   d="m166 217 90 47 89-72 70 80 70-20M154 393l102-37 89 90 70-78 75 26M256 264v92m89-164v254m70-174v96"
-                  stroke-opacity=".5"
+                  strokeOpacity=".5"
                 />
               </g>
               <ellipse
-                ClassName="home-orbit-sweep"
+                className="home-orbit-sweep"
                 cx="320"
                 cy="320"
                 rx="284"
                 ry="90"
                 transform="rotate(-32 320 320)"
                 stroke="url(#orbit-stroke)"
-                stroke-width="2"
+                strokeWidth="2"
               />
               <ellipse
                 cx="320"
@@ -192,7 +207,7 @@ export default function HomePage() {
                 ry="112"
                 transform="rotate(48 320 320)"
                 stroke="var(--home-cyan)"
-                stroke-opacity=".26"
+                strokeOpacity=".26"
               />
               <g fill="var(--home-white)">
                 <circle cx="256" cy="264" r="4" />
@@ -206,59 +221,65 @@ export default function HomePage() {
                   cy="368"
                   r="13"
                   stroke="var(--home-cyan)"
-                  stroke-opacity=".6"
+                  strokeOpacity=".6"
                 />
                 <circle
                   cx="256"
                   cy="264"
                   r="11"
                   stroke="var(--home-cyan)"
-                  stroke-opacity=".5"
+                  strokeOpacity=".5"
                 />
               </g>
             </svg>
-            <div ClassName="home-orbit-label home-orbit-label-top">
+            <div className="home-orbit-label home-orbit-label-top">
               <svg>
                 <use href="#icon-network" />
               </svg>
               <span>Thoughtful Strategy</span>
-              <span ClassName="home-label-dot"></span>
+              <span className="home-label-dot"></span>
             </div>
-            <div ClassName="home-orbit-label home-orbit-label-bottom">
+            <div className="home-orbit-label home-orbit-label-bottom">
               <svg>
                 <use href="#icon-code" />
               </svg>
               <span>Practical Solutions</span>
             </div>
-            <div ClassName="home-network-caption">
-              <span ClassName="home-caption-line"></span> A network of
+            <div className="home-network-caption">
+              <span className="home-caption-line"></span> A network of
               possibilities
             </div>
           </div>
         </div>
-        <div ClassName="home-container home-hero-bottom">
-          <a href="#our-approach" ClassName="home-scroll-link">
-            <span ClassName="home-scroll-icon" aria-hidden="true">
+        <div className="home-container home-hero-bottom">
+          <a href="#our-approach" className="home-scroll-link">
+            <span className="home-scroll-icon" aria-hidden="true">
               ↓
             </span>{" "}
             A little further. A lot to discover.
           </a>
           <button
-            ClassName="home-motion-toggle"
+            className="home-motion-toggle"
             type="button"
-            aria-pressed="false"
-            hidden
+            aria-pressed={manuallyPaused}
+            hidden={prefersReducedMotion}
+            onClick={() => {
+              setManuallyPaused((previous) => !previous);
+            }}
           >
-            <span ClassName="home-pause-symbol" aria-hidden="true">
-              Ⅱ
+            <span className="home-pause-symbol" aria-hidden="true">
+              {manuallyPaused ? "▶" : "Ⅱ"}
             </span>
-            <span data-motion-label>Pause animation</span>
+
+            <span data-motion-label="">
+              {manuallyPaused ? "Resume animation" : "Pause animation"}
+            </span>
           </button>
         </div>
       </section>
-      <div ClassName="home-capabilities" aria-label="Our areas of expertise">
-        <div ClassName="home-marquee">
-          <div ClassName="home-marquee-group">
+      <div className="home-capabilities" aria-label="Our areas of expertise">
+        <div className="home-marquee">
+          <div className="home-marquee-group">
             <span>Technology Consulting</span>
             <i aria-hidden="true">✳</i>
             <span>Web Development</span>
@@ -268,10 +289,11 @@ export default function HomePage() {
             <span>Digital Skills</span>
             <i aria-hidden="true">✳</i>
             <span>Information Research</span>
-            <i aria-hidden="true">✳</i> &gt;<span>ICT Training</span>
+            <i aria-hidden="true">✳</i>
+            <span>ICT Training</span>
             <i aria-hidden="true">✳</i>
           </div>
-          <div ClassName="home-marquee-group" aria-hidden="true">
+          <div className="home-marquee-group" aria-hidden="true">
             <span>Technology Consulting</span>
             <i>✳</i>
             <span>Web Development</span>
@@ -290,9 +312,9 @@ export default function HomePage() {
         id="our-approach"
         aria-labelledby="about-heading"
       >
-        <div ClassName="home-container home-about-layout">
-          <div ClassName="home-section-aside">
-            <span ClassName="home-section-kicker">The TEN Approach</span>
+        <div className="home-container home-about-layout">
+          <div className="home-section-aside">
+            <span className="home-section-kicker">The TEN Approach</span>
             <div className="home-connection-mark" aria-hidden="true">
               <span></span>
               <span></span>
@@ -301,11 +323,11 @@ export default function HomePage() {
               <span></span>
             </div>
           </div>
-          <div ClassName="home-about-copy" data-reveal>
+          <div className="home-about-copy" data-reveal>
             <h2 id="about-heading">
               Great Technology Starts With Understanding People.
             </h2>
-            <div ClassName="home-about-detail">
+            <div className="home-about-detail">
               <p>
                 We’re Thinkficial Engineering Network. A meeting point for
                 technical thinking, creative ideas and the people ready to put
@@ -316,7 +338,7 @@ export default function HomePage() {
                   From your next digital project to your first line of code, we
                   help turn complex challenges into clear, practical next steps.
                 </p>
-                <Link ClassName="home-text-link home-link-dark" to="/about">
+                <Link className="home-text-link home-link-dark" to="/about">
                   Get To Know TEN
                   <svg aria-hidden="true">
                     <use href="#icon-arrow" />
@@ -328,38 +350,40 @@ export default function HomePage() {
         </div>
       </section>
       <section
-        ClassName="home-services home-section"
+        className="home-services home-section"
         aria-labelledby="services-heading"
       >
-        <div ClassName="home-container">
-          <div ClassName="home-section-top">
+        <div className="home-container">
+          <div className="home-section-top">
             <div>
-              <span ClassName="home-section-kicker">Our Expertise</span>
+              <span className="home-section-kicker">Our Expertise</span>
               <h2 id="services-heading">
                 Your Ambition. Our Thinking, In Action.
               </h2>
             </div>
-            <a ClassName="home-text-link home-link-dark" href="services.html">
+            <Link className="home-text-link home-link-dark" to="/services">
               Explore Our Services
               <svg aria-hidden="true">
                 <use href="#icon-arrow" />
               </svg>
-            </a>
+            </Link>
           </div>
           <div
-            ClassName="home-service-track"
+            className="home-service-track"
             id="home-services-track"
             tabIndex={0}
             role="region"
             aria-label="Services. Scroll horizontally to explore."
+            ref={trackRef}
+            onKeyDown={handleTrackKeyDown}
           >
-            <a ClassName="home-service-card" href="services.html">
-              <span ClassName="home-service-icon">
+            <Link className="home-service-card" to="/services">
+              <span className="home-service-icon">
                 <svg aria-hidden="true">
                   <use href="#icon-network" />
                 </svg>
               </span>
-              <span ClassName="home-card-category">
+              <span className="home-card-category">
                 Clarity &amp; Direction
               </span>
               <h3>
@@ -371,20 +395,20 @@ export default function HomePage() {
                 Make informed decisions with technical guidance and a digital
                 strategy shaped around your goals.
               </p>
-              <span ClassName="home-card-footer">
+              <span className="home-card-footer">
                 Find Your Direction
                 <svg aria-hidden="true">
                   <use href="#icon-diagonal" />
                 </svg>
               </span>
-            </a>
-            <a ClassName="home-service-card" href="services.html">
-              <span ClassName="home-service-icon">
+            </Link>
+            <Link className="home-service-card" to="/services">
+              <span className="home-service-icon">
                 <svg aria-hidden="true">
                   <use href="#icon-code" />
                 </svg>
               </span>
-              <span ClassName="home-card-category">Ideas &amp; Execution</span>
+              <span className="home-card-category">Ideas &amp; Execution</span>
               <h3>
                 Web &amp; Digital
                 <br />
@@ -394,20 +418,20 @@ export default function HomePage() {
                 Bring your ideas to life with responsive websites and web
                 applications built for real people.
               </p>
-              <span ClassName="home-card-footer">
+              <span className="home-card-footer">
                 Build Something Meaningful
                 <svg aria-hidden="true">
                   <use href="#icon-diagonal" />
                 </svg>
               </span>
-            </a>
-            <a ClassName="home-service-card" href="academy.html">
-              <span ClassName="home-service-icon">
+            </Link>
+            <Link className="home-service-card" to="/academy">
+              <span className="home-service-icon">
                 <svg aria-hidden="true">
                   <use href="#icon-learn" />
                 </svg>
               </span>
-              <span ClassName="home-card-category">
+              <span className="home-card-category">
                 Learning &amp; Possibility
               </span>
               <h3>
@@ -419,20 +443,20 @@ export default function HomePage() {
                 Develop useful skills, build digital confidence and take your
                 next step with practical learning.
               </p>
-              <span ClassName="home-card-footer">
+              <span className="home-card-footer">
                 Discover Your Next Skill
                 <svg aria-hidden="true">
                   <use href="#icon-diagonal" />
                 </svg>
               </span>
-            </a>
-            <a ClassName="home-service-card" href="services.html">
-              <span ClassName="home-service-icon">
+            </Link>
+            <Link className="home-service-card" to="/services">
+              <span className="home-service-icon">
                 <svg aria-hidden="true">
                   <use href="#icon-research" />
                 </svg>
               </span>
-              <span ClassName="home-card-category">Insight &amp; Support</span>
+              <span className="home-card-category">Insight &amp; Support</span>
               <h3>
                 Information
                 <br />
@@ -442,39 +466,45 @@ export default function HomePage() {
                 Move forward with focused information research and digital
                 support for your next challenge.
               </p>
-              <span ClassName="home-card-footer">
+              <span className="home-card-footer">
                 Turn information into insight
                 <svg aria-hidden="true">
                   <use href="#icon-diagonal" />
                 </svg>
               </span>
-            </a>
+            </Link>
           </div>
-          <div ClassName="home-slider-footer">
+          <div className="home-slider-footer">
             <p>Different disciplines. One connected approach.</p>
-            <div ClassName="home-slider-controls" hidden>
+            <div className="home-slider-controls" hidden={!controlsVisible}>
               <span
-                ClassName="home-slider-status"
+                className="home-slider-status"
                 aria-live="polite"
                 aria-atomic="true"
-              ></span>
+              >
+                {status}
+              </span>
               <button
-                ClassName="home-slider-button"
+                className="home-slider-button"
                 type="button"
                 data-slide="previous"
                 aria-label="Previous services"
                 aria-controls="home-services-track"
+                disabled={previousDisabled}
+                onClick={() => slide(-1)}
               >
                 <svg aria-hidden="true">
                   <use href="#icon-arrow" />
                 </svg>
               </button>
               <button
-                ClassName="home-slider-button"
+                className="home-slider-button"
                 type="button"
                 data-slide="next"
                 aria-label="Next services"
                 aria-controls="home-services-track"
+                disabled={nextDisabled}
+                onClick={() => slide(1)}
               >
                 <svg aria-hidden="true">
                   <use href="#icon-arrow" />
@@ -485,12 +515,12 @@ export default function HomePage() {
         </div>
       </section>
       <section
-        ClassName="home-academy home-section"
+        className="home-academy home-section"
         aria-labelledby="academy-heading"
       >
-        <div ClassName="home-container home-academy-panel">
-          <div ClassName="home-academy-copy" data-reveal>
-            <span ClassName="home-section-kicker">Meet TEN Academy</span>
+        <div className="home-container home-academy-panel">
+          <div className="home-academy-copy" data-reveal>
+            <span className="home-section-kicker">Meet TEN Academy</span>
             <h2 id="academy-heading">
               Your Next Chapter
               <br />
@@ -501,16 +531,13 @@ export default function HomePage() {
               practical training that connects what you learn with what you can
               create.
             </p>
-            <Link
-              ClassName="home-button home-button-primary"
-              href="academy.html"
-            >
+            <Link className="home-button home-button-primary" to="academy.html">
               Explore The Academy
               <svg aria-hidden="true">
                 <use href="#icon-diagonal" />
               </svg>
             </Link>
-            <div ClassName="home-academy-note">
+            <div className="home-academy-note">
               <svg aria-hidden="true">
                 <use href="#icon-check" />
               </svg>
@@ -519,21 +546,21 @@ export default function HomePage() {
               </span>
             </div>
           </div>
-          <div ClassName="home-academy-visual">
-            <div ClassName="home-academy-visual-heading">
-              <span ClassName="home-academy-emblem" aria-hidden="true">
+          <div className="home-academy-visual">
+            <div className="home-academy-visual-heading">
+              <span className="home-academy-emblem" aria-hidden="true">
                 <svg>
                   <use href="#icon-spark" />
                 </svg>
               </span>
               <span>Find Your Starting Point</span>
-              <span ClassName="home-academy-wordmark">
+              <span className="home-academy-wordmark">
                 TEN<span>ACADEMY</span>
               </span>
             </div>
-            <div ClassName="home-learning-paths">
-              <a href="academy.html" ClassName="home-learning-path">
-                <span ClassName="home-path-icon">
+            <div className="home-learning-paths">
+              <a href="academy.html" className="home-learning-path">
+                <span className="home-path-icon">
                   <svg aria-hidden="true">
                     <use href="#icon-code" />
                   </svg>
@@ -542,12 +569,12 @@ export default function HomePage() {
                   <strong>Build for the Web</strong>
                   <small>Front-end development &amp; Python</small>
                 </span>
-                <svg ClassName="home-path-arrow" aria-hidden="true">
+                <svg className="home-path-arrow" aria-hidden="true">
                   <use href="#icon-diagonal" />
                 </svg>
               </a>
-              <a href="academy.html" ClassName="home-learning-path">
-                <span ClassName="home-path-icon">
+              <a href="academy.html" className="home-learning-path">
+                <span className="home-path-icon">
                   <svg aria-hidden="true">
                     <use href="#icon-research" />
                   </svg>
@@ -556,12 +583,12 @@ export default function HomePage() {
                   <strong>Make Sense of Data</strong>
                   <small>Data analysis &amp; digital tools</small>
                 </span>
-                <svg ClassName="home-path-arrow" aria-hidden="true">
+                <svg className="home-path-arrow" aria-hidden="true">
                   <use href="#icon-diagonal" />
                 </svg>
               </a>
-              <a href="academy.html" ClassName="home-learning-path">
-                <span ClassName="home-path-icon">
+              <a href="academy.html" className="home-learning-path">
+                <span className="home-path-icon">
                   <svg aria-hidden="true">
                     <use href="#icon-spark" />
                   </svg>
@@ -570,12 +597,12 @@ export default function HomePage() {
                   <strong>Think. Design. Create.</strong>
                   <small>Design &amp; digital marketing</small>
                 </span>
-                <svg ClassName="home-path-arrow" aria-hidden="true">
+                <svg className="home-path-arrow" aria-hidden="true">
                   <use href="#icon-diagonal" />
                 </svg>
               </a>
             </div>
-            <p ClassName="home-course-note">
+            <p className="home-course-note">
               Explore these and other training areas.
               <br />
               Contact TEN for current courses and availability.
@@ -584,12 +611,12 @@ export default function HomePage() {
         </div>
       </section>
       <section
-        ClassName="home-contact home-section"
+        className="home-contact home-section"
         aria-labelledby="contact-heading"
       >
-        <div ClassName="home-container home-contact-layout">
+        <div className="home-container home-contact-layout">
           <div data-reveal>
-            <span ClassName="home-section-kicker">Let’s Make a Start</span>
+            <span className="home-section-kicker">Let’s Make a Start</span>
             <h2 id="contact-heading">
               What’s Your
               <br />
@@ -601,12 +628,12 @@ export default function HomePage() {
               We’d love to hear what’s on your mind.
             </p>
           </div>
-          <link ClassName="home-contact-circle" to="/contact">
+          <Link className="home-contact-circle" to="/contact">
             <svg aria-hidden="true">
               <use href="#icon-diagonal" />
             </svg>
             <span>Start a Conversation</span>
-          </link>
+          </Link>
         </div>
         <span className="home-contact-watermark" aria-hidden="true">
           Together.
