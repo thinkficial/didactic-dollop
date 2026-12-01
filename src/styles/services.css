@@ -1,12 +1,13 @@
+
 /* =========================================
-   TEN SERVICES — 2026 REDESIGN
-   File: css/services.css
+   THINKFICIAL — TEN SERVICES
+   Original design + alignment + animation
+   File: src/styles/services.css
    ========================================= */
 
 .services-page {
   --sv-cyan: #81e7ff;
   --sv-ink: #13243b;
-
   font-family: "DM Sans", sans-serif;
   overflow-x: hidden;
 }
@@ -15,8 +16,13 @@
   box-sizing: border-box;
 }
 
+/* =========================================
+   SHARED CONTAINER ALIGNMENT
+   ========================================= */
+
 .services-page .sv-container {
-  width: min(1180px, calc(100% - 48px));
+  width: min(1280px, calc(100% - 48px));
+  max-width: 1280px;
   margin-inline: auto;
 }
 
@@ -61,6 +67,11 @@
   gap: 20px;
 }
 
+.services-page .sv-hero-copy {
+  min-width: 0;
+  animation: sv-hero-enter 0.8s ease both;
+}
+
 .services-page .sv-kicker,
 .services-page .sv-section-label {
   font-size: 0.75rem;
@@ -85,6 +96,7 @@
   box-shadow:
     0 0 0 5px #81e7ff1a,
     0 0 24px #81e7ff;
+  animation: sv-pulse 2s ease-in-out infinite;
 }
 
 .services-page .sv-hero h1 {
@@ -128,7 +140,8 @@
   font-size: 0.87rem;
   transition:
     transform 0.25s,
-    background 0.25s;
+    background 0.25s,
+    box-shadow 0.25s;
 }
 
 .services-page .sv-button:hover {
@@ -140,10 +153,18 @@
   color: #061b31 !important;
 }
 
+.services-page .sv-button-primary:hover {
+  box-shadow: 0 12px 28px #00b7ff33;
+}
+
 .services-page .sv-button-outline {
   border: 1px solid #9ad9ef55;
   color: #e4f6ff !important;
   background: #ffffff08;
+}
+
+.services-page .sv-button-outline:hover {
+  background: #ffffff15;
 }
 
 .services-page .sv-hero-note {
@@ -163,7 +184,7 @@
 }
 
 /* =========================================
-   ANIMATED NETWORK VISUAL
+   ORIGINAL ANIMATED NETWORK VISUAL
    ========================================= */
 
 .services-page .sv-visual {
@@ -172,6 +193,7 @@
   display: grid;
   place-items: center;
   min-width: 0;
+  animation: sv-visual-enter 1s ease 0.15s both;
 }
 
 .services-page .sv-visual-halo {
@@ -186,6 +208,7 @@
     transparent 72%
   );
   filter: blur(10px);
+  animation: sv-halo-breathe 5s ease-in-out infinite;
 }
 
 .services-page .sv-orbit {
@@ -235,6 +258,7 @@
   box-shadow:
     inset -25px -30px 65px #0007,
     0 0 80px #00c3ff2a;
+  animation: sv-core-float 5s ease-in-out infinite;
 }
 
 .services-page .sv-core::before {
@@ -278,6 +302,7 @@
   font-weight: 700;
   color: #dff7ff;
   box-shadow: 0 15px 40px #0003;
+  animation: sv-tag-float 5s ease-in-out infinite;
 }
 
 .services-page .sv-float-top {
@@ -288,6 +313,7 @@
 .services-page .sv-float-bottom {
   bottom: 19%;
   left: 0;
+  animation-delay: -2.5s;
 }
 
 .services-page .sv-float-dot {
@@ -308,6 +334,7 @@
   position: absolute;
   color: #91edff;
   font-size: 26px;
+  animation: sv-star-glow 3s ease-in-out infinite;
 }
 
 .services-page .sv-star-one {
@@ -319,6 +346,7 @@
   right: 15%;
   bottom: 15%;
   font-size: 15px;
+  animation-delay: -1.5s;
 }
 
 .services-page .sv-hero-bottom {
@@ -441,9 +469,9 @@
   position: relative;
   overflow: hidden;
   transition:
-    transform 0.3s,
-    border-color 0.3s,
-    box-shadow 0.3s;
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .services-page .sv-service:nth-child(n + 3) {
@@ -466,7 +494,7 @@
   background: linear-gradient(90deg, #1767ac, #8ceaff);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.3s;
+  transition: transform 0.4s ease;
 }
 
 .services-page .sv-service:hover::before {
@@ -516,6 +544,11 @@
   background: #eaf5fc;
   color: #1264a5;
   font-size: 30px;
+  transition: transform 0.35s ease;
+}
+
+.services-page .sv-service:hover .sv-service-symbol {
+  transform: rotate(8deg) scale(1.08);
 }
 
 .services-page .sv-featured .sv-service-symbol {
@@ -593,6 +626,11 @@
 
 .services-page .sv-service-link span {
   font-size: 1.3rem;
+  transition: transform 0.25s ease;
+}
+
+.services-page .sv-service-link:hover span {
+  transform: translate(4px, -3px);
 }
 
 .services-page .sv-featured .sv-service-link {
@@ -621,11 +659,14 @@
   background: white;
   border-radius: 14px;
   min-height: 265px;
-  transition: transform 0.3s;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .services-page .sv-audience:hover {
   transform: translateY(-5px);
+  box-shadow: 0 18px 40px #09294b10;
 }
 
 .services-page .sv-audience-icon {
@@ -826,16 +867,22 @@
 }
 
 /* =========================================
-   ANIMATION KEYFRAMES
+   KEYFRAMES
    ========================================= */
 
 @keyframes sv-orbit {
+  from {
+    transform: rotate(-35deg) scaleY(0.55);
+  }
   to {
     transform: rotate(325deg) scaleY(0.55);
   }
 }
 
 @keyframes sv-orbit-reverse {
+  from {
+    transform: rotate(55deg) scaleY(0.68);
+  }
   to {
     transform: rotate(-305deg) scaleY(0.68);
   }
@@ -844,6 +891,77 @@
 @keyframes sv-ticker {
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes sv-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sv-visual-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sv-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 5px #81e7ff1a, 0 0 24px #81e7ff;
+  }
+  50% {
+    box-shadow: 0 0 0 9px #81e7ff0c, 0 0 32px #81e7ff;
+  }
+}
+
+@keyframes sv-halo-breathe {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes sv-core-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes sv-tag-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes sv-star-glow {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
   }
 }
 
@@ -900,7 +1018,7 @@
 
 @media (max-width: 640px) {
   .services-page .sv-container {
-    width: min(100% - 34px, 1180px);
+    width: min(100% - 34px, 1280px);
   }
 
   .services-page .sv-hero {
@@ -990,8 +1108,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .services-page .sv-orbit,
-  .services-page .sv-ticker-track {
-    animation: none;
+  .services-page .sv-ticker-track,
+  .services-page .sv-visual-halo,
+  .services-page .sv-core,
+  .services-page .sv-float,
+  .services-page .sv-star,
+  .services-page .sv-pulse,
+  .services-page .sv-hero-copy,
+  .services-page .sv-visual {
+    animation: none !important;
   }
 
   .sv-js .services-page [data-sv-reveal] {
