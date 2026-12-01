@@ -1,17 +1,17 @@
+
 import { Link } from "react-router";
 import "../../styles/services.css";
-import "../../styles/style.css"
-import "../../styles/pages.css"
+import "../../styles/style.css";
+import "../../styles/pages.css";
 import useServicesReveal from "../../hooks/useServicesReveal";
-
 
 export default function ServicesPage() {
   useServicesReveal();
 
   return (
-    <>
+    <div className="services-page">
       {/* HERO SECTION */}
-      <section classNameNameName="sv-hero" aria-labelledby="sv-hero-title">
+      <section className="sv-hero" aria-labelledby="sv-hero-title">
         <div className="sv-gridlines" aria-hidden="true"></div>
 
         <div className="sv-container sv-hero-grid">
@@ -21,21 +21,29 @@ export default function ServicesPage() {
               WHAT WE DO / TEN SERVICES
             </p>
 
-            <h1 id="sv-hero-title">Ideas engineered <em>into impact.</em></h1>
+            <h1 id="sv-hero-title">
+              Ideas engineered <em>into impact.</em>
+            </h1>
 
             <p className="sv-hero-lead">
-              Technology should make the next step clearer. We combine technical
-              thinking, digital creativity and practical learning to help you
-              build what matters.
+              Technology should make the next step clearer. We combine
+              technical thinking, digital creativity and practical
+              learning to help you build what matters.
             </p>
 
             <div className="sv-actions">
-              <a className="sv-button sv-button-primary" href="#our-services">
+              <a
+                className="sv-button sv-button-primary"
+                href="#our-services"
+              >
                 Explore our expertise
                 <span aria-hidden="true">↗</span>
               </a>
 
-              <Link className="sv-button sv-button-outline" to="/contact">
+              <Link
+                className="sv-button sv-button-outline"
+                to="/contact"
+              >
                 Start a conversation
                 <span aria-hidden="true">→</span>
               </Link>
@@ -43,13 +51,14 @@ export default function ServicesPage() {
 
             <div className="sv-hero-note">
               <span>01 — 05</span>
-              <span>FIVE DISCIPLINES. ONE CONNECTED APPROACH.</span>
+              <span>TEN DISCIPLINES. ONE CONNECTED APPROACH.</span>
             </div>
           </div>
 
-          {/* Animated technology visualization */}
+          {/* ORIGINAL ANIMATED TECHNOLOGY VISUAL */}
           <div className="sv-visual" aria-hidden="true">
             <div className="sv-visual-halo"></div>
+
             <div className="sv-orbit sv-orbit-one"></div>
             <div className="sv-orbit sv-orbit-two"></div>
             <div className="sv-orbit sv-orbit-three"></div>
@@ -78,7 +87,7 @@ export default function ServicesPage() {
 
         <div className="sv-container sv-hero-bottom">
           <span>BUILT AROUND YOUR AMBITION</span>
-          <a to="#our-services">
+          <a href="#our-services">
             SCROLL TO EXPLORE
             <span aria-hidden="true">↓</span>
           </a>
@@ -88,13 +97,27 @@ export default function ServicesPage() {
       {/* EXPERTISE TICKER */}
       <div className="sv-ticker" aria-label="Our areas of expertise">
         <div className="sv-ticker-track" aria-hidden="true">
-          <span>TECHNOLOGY CONSULTING</span><b>✳</b> <span>WEB DEVELOPMENT</span
-          ><b>✳</b> <span>INFORMATION RESEARCH</span><b>✳</b>
-          <span>ICT TRAINING</span><b>✳</b> <span>AI SOLUTIONS</span><b>✳</b>
+          <span>TECHNOLOGY CONSULTING</span>
+          <b>✳</b>
+          <span>WEB DEVELOPMENT</span>
+          <b>✳</b>
+          <span>INFORMATION RESEARCH</span>
+          <b>✳</b>
+          <span>ICT TRAINING</span>
+          <b>✳</b>
+          <span>AI SOLUTIONS</span>
+          <b>✳</b>
 
-          <span>TECHNOLOGY CONSULTING</span><b>✳</b> <span>WEB DEVELOPMENT</span
-          ><b>✳</b> <span>INFORMATION RESEARCH</span><b>✳</b>
-          <span>ICT TRAINING</span><b>✳</b> <span>AI SOLUTIONS</span><b>✳</b>
+          <span>TECHNOLOGY CONSULTING</span>
+          <b>✳</b>
+          <span>WEB DEVELOPMENT</span>
+          <b>✳</b>
+          <span>INFORMATION RESEARCH</span>
+          <b>✳</b>
+          <span>ICT TRAINING</span>
+          <b>✳</b>
+          <span>AI SOLUTIONS</span>
+          <b>✳</b>
         </div>
       </div>
 
@@ -112,9 +135,11 @@ export default function ServicesPage() {
                 What can we <em>build together?</em>
               </h2>
             </div>
+
             <p>
-              Different challenges call for different thinking. Explore our
-              connected services and find the right place to begin.
+              Different challenges call for different thinking.
+              Explore our connected services and find the right
+              place to begin.
             </p>
           </div>
 
@@ -127,15 +152,19 @@ export default function ServicesPage() {
             >
               <div className="sv-service-top">
                 <span className="sv-service-index">01 / STRATEGY</span>
-                <span className="sv-service-symbol" aria-hidden="true">◎</span>
+                <span className="sv-service-symbol" aria-hidden="true">
+                  ◎
+                </span>
               </div>
 
               <div className="sv-service-content">
-                <h3>Technology<br />Consulting</h3>
+                <h3>
+                  Technology<br />Consulting
+                </h3>
 
                 <p>
-                  Make more informed technology decisions with guidance tailored
-                  to your goals, challenges and available resources.
+                  Make more informed technology decisions with guidance
+                  tailored to your goals, challenges and available resources.
                 </p>
 
                 <ul>
@@ -145,27 +174,37 @@ export default function ServicesPage() {
                   <li>Technology assessment and recommendations</li>
                 </ul>
 
-                <a to="/contact" className="sv-service-link">
+                <Link to="/contact" className="sv-service-link">
                   Discuss technology consulting
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </article>
 
             {/* SERVICE 02 */}
-            <article className="sv-service" id="web-development" data-sv-reveal>
+            <article
+              className="sv-service"
+              id="web-development"
+              data-sv-reveal
+            >
               <div className="sv-service-top">
-                <span className="sv-service-index">02 / DEVELOPMENT</span>
-                <span className="sv-service-symbol" aria-hidden="true">⌘</span>
+                <span className="sv-service-index">
+                  02 / DEVELOPMENT
+                </span>
+                <span className="sv-service-symbol" aria-hidden="true">
+                  ⌘
+                </span>
               </div>
 
               <div className="sv-service-content">
-                <h3>Web Application<br />Development</h3>
+                <h3>
+                  Web Application<br />Development
+                </h3>
 
                 <p>
-                  Establish a stronger digital presence with websites and web
-                  applications designed around your users, business objectives
-                  and operational needs.
+                  Establish a stronger digital presence with websites
+                  and web applications designed around your users,
+                  business objectives and operational needs.
                 </p>
 
                 <ul>
@@ -175,10 +214,10 @@ export default function ServicesPage() {
                   <li>Website updates and maintenance</li>
                 </ul>
 
-                <a to="/contact" className="sv-service-link">
+                <Link to="/contact" className="sv-service-link">
                   Discuss your web project
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </article>
 
@@ -190,16 +229,20 @@ export default function ServicesPage() {
             >
               <div className="sv-service-top">
                 <span className="sv-service-index">03 / INSIGHT</span>
-                <span className="sv-service-symbol" aria-hidden="true">⌕</span>
+                <span className="sv-service-symbol" aria-hidden="true">
+                  ⌕
+                </span>
               </div>
 
               <div className="sv-service-content">
-                <h3>Information<br />Research</h3>
+                <h3>
+                  Information<br />Research
+                </h3>
 
                 <p>
-                  Turn information into useful insights through structured
-                  research, information gathering and organized data that
-                  support informed decisions.
+                  Turn information into useful insights through
+                  structured research, information gathering and
+                  organized data that support informed decisions.
                 </p>
 
                 <ul>
@@ -209,27 +252,35 @@ export default function ServicesPage() {
                   <li>Research and information support</li>
                 </ul>
 
-                <a to="/contact" className="sv-service-link">
+                <Link to="/contact" className="sv-service-link">
                   Discuss your research needs
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </article>
 
             {/* SERVICE 04 */}
-            <article className="sv-service" id="ict-training" data-sv-reveal>
+            <article
+              className="sv-service"
+              id="ict-training"
+              data-sv-reveal
+            >
               <div className="sv-service-top">
                 <span className="sv-service-index">04 / LEARNING</span>
-                <span className="sv-service-symbol" aria-hidden="true">✳</span>
+                <span className="sv-service-symbol" aria-hidden="true">
+                  ✳
+                </span>
               </div>
 
               <div className="sv-service-content">
-                <h3>ICT<br />Training</h3>
+                <h3>
+                  ICT<br />Training
+                </h3>
 
                 <p>
-                  Build practical digital confidence through learning designed
-                  to improve computer proficiency, productivity and the
-                  effective use of everyday ICT tools.
+                  Build practical digital confidence through learning
+                  designed to improve computer proficiency, productivity
+                  and the effective use of everyday ICT tools.
                 </p>
 
                 <ul>
@@ -239,27 +290,35 @@ export default function ServicesPage() {
                   <li>Training for teams and organizations</li>
                 </ul>
 
-                <a to="/contact" className="sv-service-link">
+                <Link to="/contact" className="sv-service-link">
                   Enquire about ICT training
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </article>
 
             {/* SERVICE 05 */}
-            <article className="sv-service sv-ai" id="ai-solutions" data-sv-reveal>
+            <article
+              className="sv-service sv-ai"
+              id="ai-solutions"
+              data-sv-reveal
+            >
               <div className="sv-service-top">
                 <span className="sv-service-index">05 / INNOVATION</span>
-                <span className="sv-service-symbol" aria-hidden="true">✦</span>
+                <span className="sv-service-symbol" aria-hidden="true">
+                  ✦
+                </span>
               </div>
 
               <div className="sv-service-content">
-                <h3>AI<br />Solutions</h3>
+                <h3>
+                  AI<br />Solutions
+                </h3>
 
                 <p>
-                  Explore practical ways to use artificial intelligence to
-                  support productivity, streamline workflows and approach
-                  everyday tasks more effectively.
+                  Explore practical ways to use artificial intelligence
+                  to support productivity, streamline workflows and
+                  approach everyday tasks more effectively.
                 </p>
 
                 <ul>
@@ -269,10 +328,10 @@ export default function ServicesPage() {
                   <li>Practical AI skills and training</li>
                 </ul>
 
-                <a to="/contact" className="sv-service-link">
+                <Link to="/contact" className="sv-service-link">
                   Discuss AI solutions
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </article>
           </div>
@@ -295,95 +354,45 @@ export default function ServicesPage() {
             </div>
 
             <p>
-              Whether you're learning, growing a business or strengthening an
-              organization, we meet you where you are.
+              Whether you're learning, growing a business or
+              strengthening an organization, we meet you where you are.
             </p>
           </div>
 
           <div className="sv-audience-grid">
             <article className="sv-audience" data-sv-reveal>
-              <span className="sv-audience-icon" aria-hidden="true">↗</span>
+              <span className="sv-audience-icon" aria-hidden="true">
+                ↗
+              </span>
               <span className="sv-audience-number">01</span>
               <h3>Individuals</h3>
               <p>
-                Develop digital skills, access research support and get guidance
-                with personal technology projects.
+                Develop digital skills, access research support and
+                get guidance with personal technology projects.
               </p>
             </article>
 
             <article className="sv-audience" data-sv-reveal>
-              <span className="sv-audience-icon" aria-hidden="true">◈</span>
+              <span className="sv-audience-icon" aria-hidden="true">
+                ◈
+              </span>
               <span className="sv-audience-number">02</span>
               <h3>Businesses</h3>
               <p>
-                Build a stronger online presence and explore practical digital
-                solutions that support business operations.
+                Build a stronger online presence and explore practical
+                digital solutions that support business operations.
               </p>
             </article>
 
             <article className="sv-audience" data-sv-reveal>
-              <span className="sv-audience-icon" aria-hidden="true">◎</span>
+              <span className="sv-audience-icon" aria-hidden="true">
+                ◎
+              </span>
               <span className="sv-audience-number">03</span>
               <h3>Organizations</h3>
               <p>
-                Strengthen team capabilities through ICT training, technical
-                guidance and digital improvement initiatives.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-    
-      
-      {/* WHO WE ARE */}
-      <section
-        className="sv-section sv-audiences"
-        id="who-we-serve"
-        aria-labelledby="sv-audiences-title"
-      >
-        <div className="sv-container">
-          <div className="sv-section-head" data-sv-reveal>
-            <div>
-              <p className="sv-section-label">02 / WHO WE SERVE</p>
-              <h2 id="sv-audiences-title">
-                Technology for <em>every ambition.</em>
-              </h2>
-            </div>
-
-            <p>
-              Whether you're learning, growing a business or strengthening an
-              organization, we meet you where you are.
-            </p>
-          </div>
-
-          <div className="sv-audience-grid">
-            <article className="sv-audience" data-sv-reveal>
-              <span className="sv-audience-icon" aria-hidden="true">↗</span>
-              <span className="sv-audience-number">01</span>
-              <h3>Individuals</h3>
-              <p>
-                Develop digital skills, access research support and get guidance
-                with personal technology projects.
-              </p>
-            </article>
-
-            <article className="sv-audience" data-sv-reveal>
-              <span className="sv-audience-icon" aria-hidden="true">◈</span>
-              <span className="sv-audience-number">02</span>
-              <h3>Businesses</h3>
-              <p>
-                Build a stronger online presence and explore practical digital
-                solutions that support business operations.
-              </p>
-            </article>
-
-            <article className="sv-audience" data-sv-reveal>
-              <span className="sv-audience-icon" aria-hidden="true">◎</span>
-              <span className="sv-audience-number">03</span>
-              <h3>Organizations</h3>
-              <p>
-                Strengthen team capabilities through ICT training, technical
-                guidance and digital improvement initiatives.
+                Strengthen team capabilities through ICT training,
+                technical guidance and digital improvement initiatives.
               </p>
             </article>
           </div>
@@ -391,17 +400,21 @@ export default function ServicesPage() {
       </section>
 
       {/* OUR PROCESS */}
-      <section className="sv-section sv-process" aria-labelledby="sv-process-title">
+      <section
+        className="sv-section sv-process"
+        aria-labelledby="sv-process-title"
+      >
         <div className="sv-container sv-process-layout">
           <div data-sv-reveal>
             <p className="sv-section-label">03 / HOW WE WORK</p>
+
             <h2 id="sv-process-title">
               A clearer path <em>from idea to action.</em>
             </h2>
 
             <p className="sv-process-intro">
-              We focus on understanding the challenge before recommending a
-              direction.
+              We focus on understanding the challenge before
+              recommending a direction.
             </p>
 
             <Link className="sv-inline-link" to="/contact">
@@ -423,7 +436,9 @@ export default function ServicesPage() {
               <span>02</span>
               <div>
                 <h3>Explore</h3>
-                <p>We discuss suitable approaches and practical next steps.</p>
+                <p>
+                  We discuss suitable approaches and practical next steps.
+                </p>
               </div>
             </div>
 
@@ -432,8 +447,8 @@ export default function ServicesPage() {
               <div>
                 <h3>Move forward</h3>
                 <p>
-                  Agree on a direction for your project, training or support
-                  needs.
+                  Agree on a direction for your project, training or
+                  support needs.
                 </p>
               </div>
             </div>
@@ -441,36 +456,43 @@ export default function ServicesPage() {
         </div>
       </section>
 
-
       {/* CONTACT CTA */}
-      <section className="sv-contact" aria-labelledby="sv-contact-title">
+      <section
+        className="sv-contact"
+        aria-labelledby="sv-contact-title"
+      >
         <div className="sv-container sv-contact-inner">
           <div data-sv-reveal>
             <p className="sv-section-label">04 / LET'S CONNECT</p>
+
             <h2 id="sv-contact-title">
               Your next big idea <em>starts here.</em>
             </h2>
+
             <p>
-              Tell us what you want to achieve, the challenge you're facing or
-              the service you need. We'll discuss the appropriate next steps.
+              Tell us what you want to achieve, the challenge you're
+              facing or the service you need. We'll discuss the
+              appropriate next steps.
             </p>
           </div>
 
-          <a
+          <Link
             className="sv-contact-circle"
             to="/contact"
             aria-label="Discuss your project"
           >
             <span aria-hidden="true">↗</span>
             <strong>Discuss your project</strong>
-          </a>
+          </Link>
         </div>
 
-        <span className="sv-contact-watermark" aria-hidden="true">
+        <span
+          className="sv-contact-watermark"
+          aria-hidden="true"
+        >
           POSSIBILITIES.
         </span>
       </section>
-
-    </>
+    </div>
   );
 }

@@ -1,31 +1,43 @@
-/* MAIN HERO BACKGROUND */
+
+/* =========================================
+   THINKFICIAL ACADEMY — 2026 DESIGN
+   File: src/styles/academy.css
+   ========================================= */
+
+/* =========================================
+   MAIN HERO BACKGROUND
+   ========================================= */
+
 .academy-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-
-  background: linear-gradient(115deg, #071427 0%, #0b2039 55%, #10395c 100%);
-
+  background: linear-gradient(
+    115deg,
+    #071427 0%,
+    #0b2039 55%,
+    #10395c 100%
+  );
   color: #ffffff;
   padding: 85px 0 28px;
 }
 
 /* SUBTLE TECHNOLOGY GRID */
+
 .academy-hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-
   background-image:
     linear-gradient(rgba(108, 199, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(108, 199, 255, 0.035) 1px, transparent 1px);
-
   background-size: 54px 54px;
 }
 
 /* SOFT BLUE BACKGROUND GLOW */
+
 .academy-hero::after {
   content: "";
   position: absolute;
@@ -35,11 +47,27 @@
   right: -160px;
   z-index: -1;
   pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(26, 154, 228, 0.2),
+    transparent 70%
+  );
+}
 
-  background: radial-gradient(circle, rgba(26, 154, 228, 0.2), transparent 70%);
+/* =========================================
+   HERO ALIGNMENT
+   Match the main website header container.
+   ========================================= */
+
+.academy-hero .academy-hero-layout,
+.academy-hero .academy-hero-bottom {
+  width: min(1280px, calc(100% - 48px));
+  max-width: 1280px;
+  margin-inline: auto;
 }
 
 /* HERO TWO-COLUMN LAYOUT */
+
 .academy-hero .academy-hero-layout {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -49,12 +77,15 @@
 }
 
 /* LEFT CONTENT */
+
 .academy-hero-copy {
   position: relative;
   z-index: 2;
+  min-width: 0;
 }
 
 /* SMALL TOP LABEL */
+
 .academy-hero .academy-kicker {
   color: #77e4ff;
   font-size: 0.8rem;
@@ -64,6 +95,7 @@
 }
 
 /* BIG HEADLINE */
+
 .academy-hero .academy-hero-copy h1 {
   font-size: clamp(2.7rem, 5.5vw, 5.8rem);
   font-weight: 850;
@@ -75,12 +107,14 @@
 }
 
 /* CYAN HIGHLIGHTED WORDS */
+
 .academy-hero .academy-hero-copy h1 span {
   display: block;
   color: #7ce5ff;
 }
 
 /* DESCRIPTION */
+
 .academy-hero .academy-hero-copy .lead {
   color: #bfd7f0;
   font-size: 1.08rem;
@@ -89,6 +123,7 @@
 }
 
 /* BUTTON ROW */
+
 .academy-hero .academy-actions {
   display: flex;
   flex-wrap: wrap;
@@ -97,6 +132,7 @@
 }
 
 /* SHARED BUTTON TRANSITIONS */
+
 .academy-hero .academy-actions .btn {
   display: inline-flex;
   align-items: center;
@@ -113,6 +149,7 @@
 }
 
 /* SECOND BUTTON */
+
 .academy-hero .academy-btn-outline {
   background: rgba(255, 255, 255, 0.035);
   color: #ffffff;
@@ -125,12 +162,12 @@
 }
 
 /* BOTTOM LABELS */
+
 .academy-hero-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 20px;
-
   margin-top: 65px;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
@@ -150,6 +187,7 @@
 
 /* =========================================
    ANIMATED TEN ORBIT
+   Original design preserved
    ========================================= */
 
 .academy-visual {
@@ -162,6 +200,7 @@
 }
 
 /* ALL ORBIT RINGS */
+
 .academy-orbit {
   transform: translate(-50%, -50%);
   position: absolute;
@@ -172,39 +211,37 @@
 }
 
 /* FIRST ROTATING RING */
+
 .orbit-one {
   width: 340px;
   height: 340px;
-
   border: 1.5px solid rgba(101, 218, 255, 0.28);
   border-top-color: #63dfff;
   border-right-color: #63dfff;
-
   animation: tenRotate 18s linear infinite;
 }
 
 /* SECOND ROTATING RING */
+
 .orbit-two {
   width: 390px;
   height: 390px;
-
   border: 1px dashed rgba(101, 218, 255, 0.27);
   border-left-color: rgba(101, 218, 255, 0.8);
-
   animation: tenRotateReverse 28s linear infinite;
 }
 
 /* THIRD ELLIPTICAL RING */
+
 .orbit-three {
   width: 290px;
   height: 430px;
-
   border: 1.5px solid rgba(101, 218, 255, 0.55);
-
   animation: tenEllipse 22s linear infinite;
 }
 
 /* ORBIT ANIMATIONS */
+
 @keyframes tenRotate {
   from {
     transform: translate(-50%, -50%) rotate(0deg);
@@ -233,31 +270,31 @@
 }
 
 /* CENTER TEN CIRCLE */
+
 .academy-emblem {
   position: relative;
   z-index: 2;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   width: 270px;
   height: 270px;
   border-radius: 50%;
-
-  background: radial-gradient(circle at 40% 30%, #174e75, #081a30 75%);
-
+  background: radial-gradient(
+    circle at 40% 30%,
+    #174e75,
+    #081a30 75%
+  );
   border: 1px solid rgba(124, 229, 255, 0.45);
-
   box-shadow:
     0 0 55px rgba(0, 177, 255, 0.15),
     inset 0 0 35px rgba(0, 0, 0, 0.25);
-
   animation: tenFloat 5s ease-in-out infinite;
 }
 
 /* INNER DOTTED CIRCLE */
+
 .academy-emblem::before {
   content: "";
   position: absolute;
@@ -282,9 +319,9 @@
 }
 
 /* FLOATING MOVEMENT */
+
 @keyframes tenFloat {
-  0%,
-  100% {
+  0%, 100% {
     transform: translateY(0);
   }
   50% {
@@ -293,20 +330,17 @@
 }
 
 /* FLOATING INFORMATION TAGS */
+
 .academy-float-tag {
   position: absolute;
   z-index: 3;
-
   padding: 14px 18px;
   border-radius: 10px;
-
   background: rgba(8, 31, 55, 0.9);
   border: 1px solid rgba(124, 229, 255, 0.35);
-
   color: #d5efff;
   font-size: 0.75rem;
   font-weight: 700;
-
   animation: tenFloat 6s ease-in-out infinite;
 }
 
@@ -322,14 +356,13 @@
 }
 
 /* HERO BOTTOM */
+
 .academy-hero .academy-hero-bottom {
   display: flex;
   justify-content: space-between;
   gap: 20px;
   padding-top: 22px;
-
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-
   color: #a5c8e5;
   font-size: 0.7rem;
   font-weight: 800;
@@ -345,11 +378,9 @@
   overflow: hidden;
   background: #7ce5ff;
   color: #091529;
-
   padding: 15px 0;
 }
 
-/* TWO IDENTICAL GROUPS MOVE TOGETHER */
 .academy-ticker-track {
   display: flex;
   width: max-content;
@@ -372,6 +403,7 @@
 }
 
 /* CONTINUOUS HEADLINE MOVEMENT */
+
 @keyframes academyMarquee {
   from {
     transform: translateX(0);
@@ -382,12 +414,13 @@
 }
 
 /* PAUSE HEADLINES ON HOVER */
+
 .academy-ticker:hover .academy-ticker-track {
   animation-play-state: paused;
 }
 
 /* =========================================
-   TABLET AND MOBILE
+   TABLET
    ========================================= */
 
 @media (max-width: 900px) {
@@ -409,7 +442,16 @@
   }
 }
 
+/* =========================================
+   MOBILE
+   ========================================= */
+
 @media (max-width: 520px) {
+  .academy-hero .academy-hero-layout,
+  .academy-hero .academy-hero-bottom {
+    width: calc(100% - 34px);
+  }
+
   .academy-hero {
     padding: 55px 0 25px;
   }
@@ -466,7 +508,10 @@
   }
 }
 
-/* REDUCED MOTION */
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .academy-orbit,
   .academy-emblem,
