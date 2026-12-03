@@ -1,195 +1,217 @@
 # Thinkficial Engineering Network (TEN)
 
-A six-page website built with HTML, CSS, and vanilla JavaScript. There is no framework, package installation, build step, database, or backend.
+Thinkficial Engineering Network is a technology-focused organization offering digital solutions, consultancy, information research and practical ICT training for individuals and organizations. Its website introduces TEN's services, training areas and leadership, and helps visitors prepare project and training enquiries.
 
-## Pages
+This repository contains the completed **six-page React application**, the preserved original HTML/CSS/JavaScript website, automated regression tests, GitHub Actions CI and technical documentation. A five-member team migrated the site while preserving TEN's content, contact information and navy, blue and cyan identity.
 
-| Page       | File              | Page styles                        | Page JavaScript  |
-| ---------- | ----------------- | ---------------------------------- | ---------------- |
-| Home       | `index.html`      | `css/home.css`                     | `js/home.js`     |
-| About      | `about.html`      | `css/about.css`                    | `js/about.js`    |
-| Services   | `services.html`   | `css/services.css`                 | `js/services.js` |
-| Academy    | `academy.html`    | `css/pages.css`, `css/academy.css` | None             |
-| Management | `management.html` | `css/management.css`               | None             |
-| Contact    | `contact.html`    | `css/contact.css`                  | `js/contact.js`  |
+The integration branch is [`migration/react-vite`](https://github.com/thinkficial/didactic-dollop/tree/migration/react-vite). **Run application npm commands from `react-app/`.** No production hosting provider has been selected, and this document does not claim a live React deployment.
 
-Every page also loads **`css/style.css` and `js/main.js`**. All six pages import the same navbar and footer.
+For the detailed application guide, see the [React README](react-app/README.md).
 
-## Preview locally
+## Website features
 
-Open the project folder in VS Code, then open `index.html` using the **Live Server** extension. Other local HTTP servers also work, for example:
+| Page | Route | Features |
+| --- | --- | --- |
+| Home | `/` | Network/globe illustration, capabilities ticker, TEN approach, keyboard- and touch-operable services carousel, Academy promotion and enquiry links |
+| About | `/about` | Organization overview, Mission, Vision, values, orbital illustration and Contact call to action |
+| Services | `/services` | Technology Consulting, Web Application Development, Information Research, ICT Training and AI Solutions, with audiences, process and enquiry links |
+| Academy | `/academy` | Learning categories and 16 original course cards; visitors contact TEN to confirm course details and availability |
+| Management | `/management` | Nine original management profiles with names, roles and initials |
+| Contact | `/contact` | Direct contact links, validated email/WhatsApp draft preparation, character counter, recovery links, status announcements and FAQ disclosures |
 
-```powershell
-py -m http.server 8000 --bind 127.0.0.1
-```
+Shared features include responsive layouts, active navigation, a mobile menu, a consistent footer, skip navigation, visible keyboard focus, route scroll/focus management, legacy URL redirects and a 404 recovery page. Animation controls and reduced-motion support are available across all six pages.
 
-Visit `http://127.0.0.1:8000/` when using that command.
+**Contact prepares drafts; it does not deliver messages.** Visitors review and send the draft in their own email application or WhatsApp. No backend, database or delivery service is configured. Form fields survive route changes during the mounted application session, but are cleared by a full reload.
 
-Use HTTP rather than double-clicking HTML files. The shared layout loads through JavaScript `fetch()`, which browsers restrict for `file://` pages. With JavaScript disabled, a notice explains that navigation and the footer require JavaScript; the page content remains available.
+## Technology stack
 
-## Project structure
+Versions below are resolved by `react-app/package-lock.json`; declared version ranges and the complete tooling list are documented in the [React README](react-app/README.md#technology-stack).
+
+| Technology | Locked version | Role |
+| --- | --- | --- |
+| React and React DOM | `19.3.1` | Runtime component rendering, state and hooks |
+| React Router | `8.5.2` | Runtime client-side routing and navigation |
+| Vite | `8.3.8` | Development server, production build and preview tooling |
+| Vite React plugin | `6.3.0` | React integration during development and builds |
+| ESLint | `10.15.0` | Development-time JavaScript/JSX and React lint checks |
+| JavaScript/JSX, HTML, CSS and SVG | — | Application source, semantics, styling and artwork |
+| Node.js test runner | Built into Node.js | Unit/helper and content-parity tests |
+| GitHub Actions | Repository workflow | Automated installation, lint, test, build and security checks |
+
+React, React DOM and React Router are runtime dependencies. Vite, its React plugin and ESLint are development dependencies. CI selects **Node.js 26 LTS**; npm is supplied with Node and is not separately version-pinned. No TypeScript build or additional UI framework is configured.
+
+## Repository structure
+
+Selected source and configuration paths:
 
 ```text
-index.html
-about.html
-services.html
-academy.html
-management.html
-contact.html
-components/
-  layout.html             # Navbar and footer templates; edit their markup here
-css/
-  style.css               # Shared tokens, base content styles, navbar, footer
-  pages.css               # Academy content layout and course-card effects
-  home.css
-  about.css
-  services.css
-  academy.css
-  management.css
-  contact.css
-js/
-  main.js                 # Layout imports, menu, active link, year, retry behavior
-  home.js                 # Home animations, motion control, service slider
-  about.js                # About scroll reveals
-  services.js             # Services scroll reveals
-  contact.js              # Contact motion, counter, validation, message drafts
-assets/images/
-  TEN_Logo.png            # Navbar and footer logo
-  TEN_svg.png             # Favicon and Management emblem
-README.md
+didactic-dollop/
+├── README.md                         # Master repository guide
+├── .github/workflows/react-ci.yml    # React CI; no deployment step
+├── index.html, about.html, services.html,
+│   academy.html, management.html, contact.html
+├── assets/images/                   # Original TEN images
+├── components/layout.html           # Original shared header/footer templates
+├── css/                             # Original stylesheets
+├── js/                              # Original scripts and layout loader
+└── react-app/                       # Application and npm command root
+    ├── README.md
+    ├── .gitignore
+    ├── package.json, package-lock.json
+    ├── index.html                   # Vite HTML entry
+    ├── vite.config.js, eslint.config.js
+    ├── public/
+    │   ├── assets/images/           # React-served TEN logo and emblem
+    │   └── favicon.svg, icons.svg   # Retained public URLs
+    ├── src/
+    │   ├── main.jsx                 # React/browser entry
+    │   ├── app/App.jsx              # Active router
+    │   ├── components/layout/       # Shared layout, navigation and recovery UI
+    │   ├── pages/                   # Six route components
+    │   ├── hooks/                   # Motion, reveal, carousel and route behavior
+    │   ├── data/contact.js          # Validation and draft URL helpers
+    │   └── styles/                  # Eight active shared/page stylesheets
+    ├── tests/                       # Node unit/content tests
+    ├── scripts/                     # Browser, motion, legacy and axe QA scripts
+    └── docs/MODERNIZATION-REPORT.md  # Historical audit and verification record
 ```
 
-`pages.css` remains necessary for Academy. The other pages do not import it. Every remaining stylesheet and JavaScript file is loaded by at least one page.
+Installed dependencies, build output and local browser evidence are generated or ignored. They are not part of the source tree above. The original and React TEN image copies are intentionally retained for their separate serving paths.
 
-## Shared navbar and footer
+## Getting started
 
-The source of truth is:
+Install Git and **Node.js 26**, matching CI, with its bundled npm. The following commands work in Windows Git Bash and common Unix shells:
 
-- **Markup:** `components/layout.html`, containing `site-header-template` and `site-footer-template`.
-- **Styles:** `css/style.css`, using the `shared-` class prefix.
-- **Behavior:** `js/main.js`.
-
-Page files contain empty placeholders, with no copied navbar or footer links:
-
-```html
-<header data-site-header></header>
-
-<main id="main-content">
-  <!-- Page content -->
-</main>
-
-<footer data-site-footer></footer>
+```bash
+git clone --branch migration/react-vite https://github.com/thinkficial/didactic-dollop.git
+cd didactic-dollop/react-app
+npm ci
+npm run dev
 ```
 
-`main.js` fetches the HTML file once, validates both templates, and replaces the placeholders. It then initializes the menu, active-page indication, and copyright year. It dispatches `site:layout-ready` on `document` after successful initialization.
+Open the URL printed by Vite, normally [http://localhost:5173/](http://localhost:5173/). Vite may choose another port if that port is occupied. Stop the server with `Ctrl+C`.
 
-On Contact, the navbar's **Let's Talk** link jumps to `#enquiry-form`. On other pages, it opens `contact.html`.
+Clone the whole repository: content-parity tests require the original HTML files above `react-app/`. No backend service, API key or hosting credentials are needed to run the current application.
 
-If the import fails, the header displays a **Retry** button. Retrying loads the same shared templates; there is no second navigation implementation to maintain.
+## Available scripts
 
-### Instructions for teammates
+Run all commands below from `react-app/`:
 
-1. Save your own work and bring the updated shared files into your branch.
-2. Remove your old header/footer markup and add the empty placeholders above. Keep `id="top"` on `<body>` and a skip link pointing to `#main-content`.
-3. Load the shared stylesheet and script once, alongside your page files:
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite development with hot updates |
+| `npm run lint` | Run ESLint using the existing configuration |
+| `npm test` | Run `node --test tests/*.test.js` |
+| `npm run build` | Generate the production application in `dist/` |
+| `npm run preview` | Serve an existing production build locally |
 
-   ```html
-   <link rel="stylesheet" href="css/style.css" />
-   <link rel="stylesheet" href="css/your-page.css" />
-   <script src="js/main.js" defer></script>
-   ```
+Development serves source with development tooling. Preview serves the built output for local review; it requires a successful build and is not a production hosting server:
 
-4. Include the same Google Fonts stylesheet used by the other pages:
-
-   ```html
-   <link rel="preconnect" href="https://fonts.googleapis.com" />
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-   <link
-     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-     rel="stylesheet"
-   />
-   ```
-
-5. Scope page-specific typography and effects to page content, for example `.about-page main h2`, so they do not override the shared header/footer. Keep shared layout styles in `style.css` and its JavaScript in `main.js`.
-6. Preview through Live Server. Check the active link, mobile menu, footer, and page-specific interactions.
-
-These examples assume the HTML files sit beside `index.html`. Nested pages must adjust their stylesheet, script, and asset paths. The shared loader resolves its own links and images against the location of `js/main.js`, which also supports hosting beneath a repository subpath.
-
-When publishing, include `components/`, `css/`, `js/`, and `assets/` alongside the HTML files.
-
-## Visual system
-
-Headings use **Manrope**; body text and shared navigation use **DM Sans**, with system-font fallbacks.
-
-| Role           | Color     |
-| -------------- | --------- |
-| Deep navy      | `#091529` |
-| Midnight blue  | `#122A48` |
-| Signature blue | `#075CB5` |
-| Ice cyan       | `#A5E7FF` |
-| Porcelain      | `#F3F7FB` |
-| White          | `#FFFFFF` |
-| Slate          | `#18273A` |
-| Muted slate    | `#506178` |
-
-Shared tokens live in `css/style.css`. Management uses `var(--cyan)` for its cyan highlights, borders, and glows. Keep logo colors intact and use only approved organization assets. Management profiles currently use initials.
-
-Animations respect reduced-motion preferences. Home and Contact also provide explicit pause controls. Academy's orbit retains its centered position when animation is disabled.
-
-## Contact form behavior
-
-The website prepares drafts; it does not send or store enquiries.
-
-1. The visitor fills in their name, email, phone number, and message.
-2. **Prepare Email** validates the fields and opens a populated `mailto:` draft in their email application.
-3. **Prepare WhatsApp** validates the fields and opens WhatsApp with the prepared message.
-4. The visitor reviews the draft and presses Send in that application. The website cannot confirm delivery.
-
-Destinations in `js/contact.js` and shared contact links:
-
-- Email: `thinkficialengineeringnetwork@gmail.com`
-- Telephone: `+234 906 357 7772`
-- WhatsApp: `+234 908 296 5308`
-
-Confirm these details and all organization, team, and course information before publishing. A backend or hosted form integration would be separate work.
-
-## Local verification
-
-Checked in desktop Chrome on **2 November 2026**:
-
-- All six pages loaded their shared layout and images without unexpected script errors or failed local resource requests.
-- No horizontal overflow was detected at 320, 375, 620, 768, 1024, 1440, 1920, and 2560 CSS pixels.
-- Mobile menus, Escape, active-page indicators, consistent footer typography, and Management's `#A5E7FF` cyan passed.
-- Academy's orbit stayed centered under reduced motion; all 15 Services reveal targets matched and a scrolled target revealed successfully.
-- A failed layout import displayed Retry, and retrying after recovery restored the navigation.
-- Home/Contact animation controls, Contact's form jump, empty-field validation, and character counter passed. A browser stub captured the correct WhatsApp destination and enquiry text; no external message was sent.
-- With JavaScript disabled, the notice and Home content remained visible.
-- All five scripts passed `node --check`; CSS parsing and `git diff --check` passed.
-
-## Maintenance and verification
-
-The cleanup removes copied per-page navbar/footer links, obsolete legacy navigation/footer and team-card styles, unused animations/custom properties, duplicate footer-year handling, and the unreferenced `TEN Logo 2.png` asset. Page content and the existing contact draft destinations are preserved.
-
-Syntax checks, when Node.js is installed:
-
-```powershell
-node --check js/main.js
-node --check js/home.js
-node --check js/about.js
-node --check js/services.js
-node --check js/contact.js
+```bash
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-Before publishing, verify:
+Open [http://127.0.0.1:4173/](http://127.0.0.1:4173/).
 
-- All six pages, local assets, navbar/footer links, and active-page indicators.
-- Layouts on small mobile, mobile, tablet, desktop, and large desktop.
-- Mobile menu opening/closing, Escape, visible keyboard focus, and skip links.
-- The shared-layout Retry button after a failed import.
-- Services scroll reveals and Academy's centered orbit with reduced motion enabled.
-- Contact's form jump, validation, character counter, and prepared draft contents.
-- Actual email/WhatsApp handoff on target devices; local draft checks do not prove delivery.
+Security audits are npm commands rather than package scripts:
 
-There is no configured automated test suite, deployment pipeline, or backend. Local browser verification does not establish live-host behavior or real-device compatibility.
+```bash
+npm audit
+npm audit --omit=dev
+```
 
-No license has been confirmed for the code, logos, or organization assets; obtain owner approval before reusing them elsewhere.
+The full audit includes development tooling; the second checks production dependencies. Results depend on the locked packages and advisories available when the audit runs.
+
+## React architecture
+
+`react-app/index.html` loads `src/main.jsx`, which mounts React in `StrictMode`, wraps the application in `BrowserRouter` and provides an error boundary. The active router is **`src/app/App.jsx`**.
+
+All six route components share `SiteLayout`, one Header, a focusable main landmark and one Footer. Page components retain their own content and styles. Custom hooks coordinate route titles, scroll/focus behavior, motion preferences, reveal effects and the Home carousel.
+
+The six original `.html` URLs redirect to their React routes while retaining query strings and fragments. Back/Forward scroll positions are recorded during the mounted session. The host must serve the SPA entry for deep URLs before client-side routing can run.
+
+Contact validation and encoded draft links live in `src/data/contact.js`; `SiteLayout` holds the temporary form state. Direct contact cards work independently of form validation. Sending remains under the visitor's control in the destination application.
+
+See the [React architecture](react-app/README.md#react-architecture) and [Contact functionality](react-app/README.md#contact-functionality) guides for details.
+
+## Testing and CI
+
+The application has **10 Node.js tests** covering Contact validation/draft generation and content parity for Academy, Management and Services. Content checks preserve all 16 course cards and nine management profiles, including their original descriptions or roles.
+
+Optional browser scripts check all six pages, seven viewport widths, navigation, scrolling, motion, the carousel, Contact interactions and legacy comparisons. The axe script performs automated accessibility checks; manual review remains necessary. These scripts are separate from `npm test` and are not currently run by standard CI. Setup and interpretation are documented in the [testing guide](react-app/README.md#testing-and-quality).
+
+The [React CI workflow](.github/workflows/react-ci.yml) runs on pull requests targeting `migration/react-vite` or `main`, and pushes to either branch. On Ubuntu with Node.js 26, it runs:
+
+1. `npm ci`
+2. `npm run lint`
+3. `npm test`
+4. `npm run build`
+5. `npm audit`
+
+The workflow uses the React lockfile for npm caching, read-only repository permissions and no deployment step.
+
+Historical successful GitHub executions are recorded for [PR #22](https://github.com/thinkficial/didactic-dollop/pull/22): the [PR run](https://github.com/thinkficial/didactic-dollop/actions/runs/47144208440) and subsequent [integration-branch push](https://github.com/thinkficial/didactic-dollop/actions/runs/47144337725). Those results apply to their recorded commits; they do not establish hosted CI success for this cleanup branch. Dated local verification belongs in the modernization report or change review.
+
+## Legacy website
+
+The root HTML pages, `css/`, `js/`, `components/` and `assets/` form the original static implementation. They remain in place for migration history, content-parity tests and optional rendered comparisons. **They are reference material, not the React application's production entry point.**
+
+To preview the original site, run an HTTP server from the repository root in a separate terminal. With Python installed:
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+On Windows, `py -m http.server 8000 --bind 127.0.0.1` is an alternative if the Python launcher is available. Visit [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
+
+Use HTTP rather than opening HTML through `file://`: `js/main.js` fetches the shared Header/Footer templates from `components/layout.html`. Legacy pages load `css/style.css` plus their page styles; Academy also requires `css/pages.css`. Keep these files and their original image paths intact. Do not remove legacy comparisons merely to enable cleanup.
+
+## Team contributions
+
+A five-member team delivered the migration through these workstreams:
+
+| Workstream | Responsibility |
+| --- | --- |
+| Shared architecture and integration | React/Vite foundation, routing, shared layout and integration |
+| Home | Home content and interactions |
+| About and Management | Organization and management pages |
+| Services and Academy | Services and technology-training pages |
+| Contact | Enquiry validation and draft preparation |
+
+The nine Management profiles represent TEN's organization and are separate from the five-person development team. Migration and modernization history is preserved in Git and the [modernization report](react-app/docs/MODERNIZATION-REPORT.md).
+
+## Deployment
+
+No hosting provider is confirmed. Configure the selected static host with:
+
+| Setting | Value |
+| --- | --- |
+| Project root | `react-app` |
+| Install command | `npm ci` |
+| Build command | `npm run build` |
+| Output directory | `dist`, relative to the project root |
+| Repository-relative output | `react-app/dist` |
+
+Serve existing files normally and provide an **SPA fallback to `index.html`** for unmatched application URLs. Verify direct navigation and refresh on all six routes, legacy redirects and required assets on the selected host. Use HTTPS.
+
+Vite's default base is `/`. Subdirectory deployment requires a matching Vite base and fallback within that subdirectory; `BrowserRouter` derives its basename from Vite's `BASE_URL`. Preserve public assets in the output. Local preview does not configure a remote host or prove its routing behavior. See the [deployment guide](react-app/README.md#deployment) before adding host-specific configuration.
+
+## Documentation
+
+- [React README](react-app/README.md): setup, architecture, design system, interactions, QA and deployment details.
+- [Modernization report](react-app/docs/MODERNIZATION-REPORT.md): historical findings, implementation manifests, dated verification and limitations.
+- [GitHub Actions workflow](.github/workflows/react-ci.yml): authoritative CI triggers and checks.
+- [Repository](https://github.com/thinkficial/didactic-dollop) and [integration branch](https://github.com/thinkficial/didactic-dollop/tree/migration/react-vite).
+
+## Known limitations and future improvements
+
+Outstanding acceptance checks include selected-host SPA/base-path behavior, physical devices, additional browsers, manual keyboard/screen-reader and contrast review, and real email-client/WhatsApp handoffs. Automated accessibility checks do not establish WCAG certification. The site cannot confirm message delivery.
+
+Contact drafts and scroll history are held in memory and do not survive a full reload. External fonts require connectivity, with system-font fallbacks available. TEN should confirm course availability and organization information before publication.
+
+Potential future improvements include a maintained browser/accessibility CI job, broader device/browser coverage, asset/font delivery refinements and reviewed configuration for the selected host. These are proposals, not implemented features.
+
+## License and ownership
+
+No license file is present. Confirm licensing and reuse permissions with the repository owners before redistributing the code, TEN logos, content or other organization assets. Public repository access does not establish an open-source license.

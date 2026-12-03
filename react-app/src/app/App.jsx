@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router";
+import { Link, Navigate, Route, Routes, useLocation } from "react-router";
 
 import SiteLayout from "../components/layout/SiteLayout.jsx";
 
@@ -8,6 +8,11 @@ import ServicesPage from "../pages/Services/ServicesPage.jsx";
 import AcademyPage from "../pages/Academy/AcademyPage.jsx";
 import ManagementPage from "../pages/Management/ManagementPage.jsx";
 import ContactPage from "../pages/Contact/ContactPage.jsx";
+
+function LegacyRedirect({ to }) {
+  const { hash, search } = useLocation();
+  return <Navigate to={`${to}${search}${hash}`} replace />;
+}
 
 export default function App() {
   return (
@@ -26,36 +31,37 @@ export default function App() {
         <Route path="contact" element={<ContactPage />} />
 
         {/* Preserve redirects from the old HTML URLs */}
-        <Route path="index.html" element={<Navigate to="/" replace />} />
+        <Route path="index.html" element={<LegacyRedirect to="/" />} />
 
-        <Route path="about.html" element={<Navigate to="/about" replace />} />
+        <Route path="about.html" element={<LegacyRedirect to="/about" />} />
 
         <Route
           path="services.html"
-          element={<Navigate to="/services" replace />}
+          element={<LegacyRedirect to="/services" />}
         />
 
         <Route
           path="academy.html"
-          element={<Navigate to="/academy" replace />}
+          element={<LegacyRedirect to="/academy" />}
         />
 
         <Route
           path="management.html"
-          element={<Navigate to="/management" replace />}
+          element={<LegacyRedirect to="/management" />}
         />
 
         <Route
           path="contact.html"
-          element={<Navigate to="/contact" replace />}
+          element={<LegacyRedirect to="/contact" />}
         />
 
         <Route
           path="*"
           element={
-            <section>
+            <section className="not-found">
               <h1>404 — Page Not Found</h1>
               <p>The requested page does not exist.</p>
+              <Link className="btn" to="/">Return to Home</Link>
             </section>
           }
         />

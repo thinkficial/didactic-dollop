@@ -18,8 +18,10 @@ export default function Header() {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    if (!isOpen) return;
     function handleKeyDown(event) {
       if (event.key === "Escape") {
+        event.preventDefault();
         setIsOpen(false);
         menuButtonRef.current?.focus();
       }
@@ -31,14 +33,18 @@ export default function Header() {
       }
     }
 
+    const desktop = window.matchMedia("(min-width: 1025px)");
+    const closeOnDesktop = () => { if (desktop.matches) setIsOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("click", handleOutsideClick);
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("click", handleOutsideClick);
+      desktop.removeEventListener("change", closeOnDesktop);
     };
-  }, []);
+  }, [isOpen]);
 
   function closeMenu() {
     setIsOpen(false);
@@ -50,6 +56,9 @@ export default function Header() {
         ref={navRef}
         className="shared-nav shared-container"
         aria-label="Main navigation"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+        }}
       >
         <Link
           className="shared-brand"
