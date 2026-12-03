@@ -2,6 +2,8 @@
 
 Original modernization/security review: 2 December 2026. CI and release-readiness follow-up: 3 December 2026. This report describes local implementation and verification, not a deployment or a certification of WCAG compliance. Initial findings are retained as history; the final security integration section records their resolution.
 
+**Repository cleanup clarification — 3 December 2026:** Starting from `1aa4d2b` on `chore/ten-repository-cleanup`, the approved cleanup removed only the dormant `react-app/src/App.jsx`, `react-app/src/App.css`, `react-app/src/index.css`, its three source assets (`react.svg`, `vite.svg`, `hero.png`) and the empty repository-root `package-lock.json`. The active router, all eight active stylesheets, React package files, public SVGs, legacy sources and prior evidence remain preserved. The root README now introduces the React repository; this report's earlier starter-file and uncommitted/CI-pending statements describe historical stages. Successful PR #22 and integration-push CI runs are linked in the React README; they do not verify this cleanup branch. The verification results below remain dated historical evidence.
+
 ## A. Git baseline and safety
 
 - Repository: `C:\Users\HP\Desktop\Project\My Work\didactic-dollop`.

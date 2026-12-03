@@ -111,7 +111,7 @@ Selected tracked files and directories are shown below. `node_modules/`, `dist/`
 ```text
 didactic-dollop/
 ├── .github/workflows/react-ci.yml     # Repository-wide React CI workflow
-├── README.md                         # Original static website documentation
+├── README.md                         # Master repository and legacy guide
 ├── index.html, about.html, services.html,
 │   academy.html, management.html, contact.html
 ├── components/                       # Legacy shared layout templates
@@ -135,14 +135,13 @@ didactic-dollop/
     │   │                            # Management and Contact route components
     │   ├── hooks/                    # Motion, reveal, carousel and route behavior
     │   ├── data/contact.js           # Contact validation and draft URL helpers
-    │   ├── styles/                   # Shared design tokens and page styles
-    │   └── assets/                   # Retained source assets
+    │   └── styles/                   # Shared design tokens and page styles
     ├── scripts/                      # Browser, motion, legacy and axe QA runners
     ├── tests/                        # Node unit/content regression tests
     └── docs/MODERNIZATION-REPORT.md   # Detailed historical audit and verification
 ```
 
-The active application is `src/app/App.jsx`. The retained Vite starter `src/App.jsx`, `src/App.css`, `src/index.css` and starter assets are outside the active entry's import graph. They should not be confused with the route application. The obsolete `src/styles/home.css~` backup was removed in PR #20; `src/styles/home.css` remains active.
+The active application is `src/app/App.jsx`; its global stylesheet is `src/styles/style.css`. The dormant Vite starter component, styles and source assets were removed during the approved repository cleanup. The public `favicon.svg` and `icons.svg` URLs remain retained. The obsolete `src/styles/home.css~` backup was removed in PR #20; `src/styles/home.css` remains active.
 
 ## React architecture
 
@@ -331,7 +330,7 @@ The unused `home.css~` backup was deleted in PR #20. The active Home stylesheet 
 - [Modernization report](docs/MODERNIZATION-REPORT.md): architecture/design audit, migration manifest, dated verification evidence and limitations. Its earlier CI-status passages are historical; the verified PR #22 results linked above describe the current CI state.
 - [GitHub Actions workflow](../.github/workflows/react-ci.yml): authoritative triggers, runtime and required checks.
 - [Repository](https://github.com/thinkficial/didactic-dollop) and [integration branch](https://github.com/thinkficial/didactic-dollop/tree/migration/react-vite).
-- [Legacy website README](../README.md): original static layout, assets and preview guidance.
+- [Repository README](../README.md): project overview, repository structure and legacy preview guidance.
 
 ## Known limitations
 
