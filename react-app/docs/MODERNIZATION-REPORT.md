@@ -1,17 +1,17 @@
 # TEN React final modernization report
 
-Review date: 2 December 2026. Final security acceptance completed on the same date. This report describes local implementation and verification, not a deployment or a certification of WCAG compliance. Initial findings are retained as history; the final security integration section records their resolution.
+Original modernization/security review: 2 December 2026. CI and release-readiness follow-up: 3 December 2026. This report describes local implementation and verification, not a deployment or a certification of WCAG compliance. Initial findings are retained as history; the final security integration section records their resolution.
 
 ## A. Git baseline and safety
 
 - Repository: `C:\Users\HP\Desktop\Project\My Work\didactic-dollop`.
 - Verified remote: `https://github.com/thinkficial/didactic-dollop.git`.
-- Authorized branch: `feature/react-final-modernization`.
+- Original modernization branch: `feature/react-final-modernization`. The CI follow-up branch is `codex/react-ci-release-readiness`, based on merged integration commit `4153953`.
 - Starting HEAD: `87e3477` (Contact migration merge, PR #19).
 - Starting working tree: clean; no staged or untracked changes.
 - `src/styles/home.css` existed and remains intact as the working Home stylesheet.
-- No commits, pushes, branch merges, resets or deployments were performed. All implementation files are inside `react-app/`.
-- At the original modernization baseline, the security cleanup was absent: the lockfile resolved cross-spawn 7.0.6. Final acceptance safely copied only the reviewed lockfile fix from security commit d73dbfb; cross-spawn now resolves to 7.1.2. HEAD remains unchanged because no commit or merge was performed. The tracked home.css~ backup remains untouched.
+- No commits, pushes, branch merges, resets or deployments were performed by the local modernization run. The team subsequently committed the work as `19d7917` and merged PR #20 into `migration/react-vite` as `4153953`. The current CI follow-up likewise leaves its changes uncommitted and unpushed.
+- At the original modernization baseline, the security cleanup was absent: the lockfile resolved cross-spawn 7.0.6. Final acceptance safely copied only the reviewed lockfile fix from security commit d73dbfb; cross-spawn now resolves to 7.1.2. At that local acceptance stage, HEAD was unchanged and the tracked home.css~ backup was untouched. PR #20 subsequently deleted only that unused backup; the active src/styles/home.css remains present.
 - Final acceptance began with 26 modified and 13 added modernization files. All 39 were copied with SHA-256 hashes and a tracked-change patch before dependency edits. The snapshot and recovery instructions are in `output/security-acceptance/2026-12-02T17-32-25-125Z`.
 
 ## B. Initial findings and priorities
@@ -28,7 +28,7 @@ Implementation sequence: repair shared navigation/forms/semantics; consolidate m
 
 ## C. Files and scope
 
-The file manifest at the end lists modified and added files. No existing application files were removed. Three page hooks were rewritten as small adapters to shared hooks. The modernization phase left dependency versions and lockfiles unchanged. Final security acceptance then changed only cross-spawn version/resolved/integrity in package-lock.json; package.json and all other locked package versions remain unchanged. The original root HTML/CSS/JS/assets remain untouched. Temporary browser output is ignored in `output/playwright/`; reproducible check scripts are retained in `scripts/`.
+The corrected manifest at the end records the actual PR #20 merge: 27 modified, 13 added and one deleted backup file (41 paths). No active application stylesheet was removed. Three page hooks were rewritten as small adapters to shared hooks. The modernization phase left dependency versions and lockfiles unchanged. Final security acceptance then changed only cross-spawn version/resolved/integrity in package-lock.json; package.json and all other locked package versions remain unchanged. The original root HTML/CSS/JS/assets remain untouched. Temporary browser output is ignored in `output/playwright/`; reproducible check scripts are retained in `scripts/`.
 
 ## D. Shared layout and routing
 
@@ -76,13 +76,13 @@ Browser regression checks cover all six routes at 320, 375, 430, 768, 1024, 1440
 
 ## N. Performance and security
 
-Final Vite output: 119 transformed modules; JavaScript 339.71 kB (98.39 kB gzip), CSS 109.74 kB (20.78 kB gzip), HTML 1.18 kB (0.59 kB gzip). No performance score or Core Web Vitals measurement is claimed. Motion uses transforms/opacity; observers/listeners clean up. Route splitting was not added merely for abstraction. Original large PNG assets remain unchanged; modern image variants can be evaluated separately with brand approval.
+Historical 2 December Vite output: 119 transformed modules; JavaScript 339.71 kB (98.39 kB gzip), CSS 109.74 kB (20.78 kB gzip), HTML 1.18 kB (0.59 kB gzip). No performance score or Core Web Vitals measurement is claimed. Motion uses transforms/opacity; observers/listeners clean up. Route splitting was not added merely for abstraction. Original large PNG assets remain unchanged; modern image variants can be evaluated separately with brand approval.
 
 There is no introduced HTML injection, backend endpoint, credential or database. Draft parameters are encoded and external WhatsApp windows use noopener/noreferrer. A targeted active-source search found no dangerouslySetInnerHTML, eval, new Function or innerHTML usage. The unrelated dormant Vite starter remains outside the production import graph.
 
 Initial full audit: **6 critical package entries from one distinct advisory**, rooted in cross-spawn 7.0.6 and propagated through ESLint tooling. Final full and production-only audits: **0 vulnerabilities** after the compatible lockfile update to cross-spawn 7.1.2. Reference: [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m). See the final security integration section for provenance and exact dependency scope.
 
-## O. Quality and test results
+## O. Quality and test results (2 December 2026 — historical)
 
 | Check | Actual result |
 | --- | --- |
@@ -105,7 +105,7 @@ The browser runner validates all legacy redirects, repeated routes, Back/Forward
 
 The first browser passes exposed defects that were repaired and rerun. The initial blank development screenshot was captured during a hook-changing HMR update; it is not a visual baseline or a production result. Final screenshots come from fresh production-preview navigation.
 
-## P. Browser and visual evidence
+## P. Browser and visual evidence (2 December 2026 — historical)
 
 Production preview at `http://127.0.0.1:4173/`, local desktop Chromium, 12 mobile/desktop full-page screenshots, plus a separate six-page static-site comparison. The original site is served over HTTP at port 8000; it requires fetched shared templates. The source parity tests additionally verify course descriptions, names and roles.
 
@@ -118,27 +118,29 @@ Original modernization evidence lives in ignored `output/playwright/`: browser-r
 3. Hosting fallback/base configuration needs testing on the selected host. No deployment occurred.
 4. Scroll history and Contact drafts persist within the mounted app session, not across reloads. Long mailto URLs remain mail-client dependent. External fonts need connectivity; fallback fonts are available.
 5. Original branding/content is preserved, but owner confirmation of organization details, profiles and course availability is still a publication task.
-6. Dormant Vite starter files and tracked home.css~ remain baseline references, not active app code. Only the necessary security dependency fix was imported; the unrelated backup deletion was deliberately not included.
+6. Dormant Vite starter files remain outside the active import graph. The unused tracked home.css~ backup was deleted in PR #20; the active home.css remains intact. Its deletion was absent only from the earlier local security-integration snapshot.
 
 ## R. Recommended deployment settings
 
 Project root `react-app`; install `npm ci`; build `npm run build`; publish `dist`. Serve existing assets before the SPA fallback; rewrite unmatched routes to the deployed index.html. Default base `/`; if hosting below a subdirectory, build with a matching Vite `--base` and fallback inside that subdirectory. BrowserRouter derives its basename from BASE_URL and shared assets follow that base. Use HTTPS. No secrets or backend environment variables are required. Do not publish the root legacy site as this React app's entry.
 
-## S. Recommendation
+## S. Recommendation (2 December 2026 — historical)
 
 **READY FOR REVIEW — local production candidate accepted.** The dependency security gate is cleared and all required local quality/browser checks pass. Publication acceptance still requires the manual accessibility, target-device/browser, external handoff and selected-host checks listed above. No commit, push, merge or deployment was performed.
 
-## Final security integration and acceptance
+## Historical security integration and acceptance (2 December 2026)
+
+This section preserves the local pre-commit record. The team later merged PR #20 on the integration branch, including the backup-stylesheet deletion. Current branch and verification facts appear in the 3 December follow-up below.
 
 ### Protection and branch provenance
 
-- Working branch remains `feature/react-final-modernization`; HEAD remains `87e3477a8f6c5d48cf667e3aed9e3c7076b53064`.
+- At this historical stage, the working branch was `feature/react-final-modernization` and HEAD was `87e3477a8f6c5d48cf667e3aed9e3c7076b53064`.
 - Initial modernization inventory: 26 modified + 13 added = 39 files; no staged changes.
 - Protected before edits: exact file copies, SHA-256 manifest, binary-capable tracked-change patch and recovery instructions in `output/security-acceptance/2026-12-02T17-32-25-125Z`.
 - Local `fix/react-security-cleanup`, local `origin/fix/react-security-cleanup`, and the live GitHub branch all resolved to `d73dbfbfd321153aa02745102638036b0c8de5fb`. A read-only `git ls-remote` verified the remote; no fetch/checkout/merge/cherry-pick was needed.
 - The security branch was one commit ahead of the integration baseline and contained exactly two expected paths: package-lock.json and deletion of src/styles/home.css~. No unexpected files or conflicts were found.
 - Copied only the reviewed package-lock.json blob after asserting the working lockfile matched HEAD and the entire parsed security lockfile differed solely in the cross-spawn entry. No unrelated deletion, source change, stash, reset, index change, commit, push or deployment occurred.
-- All 39 modernization files matched their protected hashes immediately after applying the dependency change. During reporting, only the README and this report were intentionally updated; the other 37 modernization files remain byte-identical to the protected snapshot. The original reports remain recoverable from that snapshot.
+- All 39 modernization files matched their protected hashes immediately after applying the dependency change. During reporting, only the README and this report were intentionally updated; the other 37 modernization files remained byte-identical to the protected snapshot at that stage. The original reports remain recoverable from that snapshot.
 
 ### Distinct advisory and dependency scope
 
@@ -176,9 +178,9 @@ The same manual accessibility cases remain: axe reports incomplete contrast eval
 
 Final recommendation: **READY FOR REVIEW**, with the local production-build security and regression gates passed. No deployment or full production-host/device certification is claimed.
 
-## File manifest
+## PR #20 merged file manifest (corrected 3 December 2026)
 
-Final scope: **27 modified + 13 added = 40 files**, relative to react-app/. No files removed. This is the original 39-file modernization set plus package-lock.json. Within the modernization set, only README.md and this report were revised during security acceptance.
+Verified from `git diff --name-status 4153953^1 4153953` and the merged [PR #20](https://github.com/thinkficial/didactic-dollop/pull/20). Actual merged scope: **27 modified + 13 added + 1 deleted = 41 files**. The earlier pre-commit 40-file inventory omitted the backup deletion added before the team merge. Paths below are relative to react-app/.
 
 ### Modified
 
@@ -226,6 +228,78 @@ Final scope: **27 modified + 13 added = 40 files**, relative to react-app/. No f
 - `tests/contact.test.js`
 - `tests/content.test.js`
 
-### Removed
+### Deleted
 
-None. The original static website and tracked backup stylesheet remain unchanged.
+- `src/styles/home.css~`
+
+The deleted file is an unused editor backup. `src/styles/home.css` exists and is the active imported stylesheet. Original repository-root HTML/CSS/JS/assets were not deleted.
+
+## CI and release-readiness follow-up — 3 December 2026
+
+### Git baseline and current scope
+
+The starting working tree was clean on `migration/react-vite`. Local and remote integration refs matched **41539533835d3254c2668486616c43552a49bd41**, verified with read-only `git ls-remote`. GitHub also confirmed [PR #20](https://github.com/thinkficial/didactic-dollop/pull/20) was merged into that branch. A dedicated local branch, **codex/react-ci-release-readiness**, was created from this exact tip. HEAD is unchanged; no commit, push, merge, reset, stash or deployment was performed during this follow-up.
+
+Current review delta relative to migration/react-vite is **three files**, separate from the historical PR #20 manifest above:
+
+| Status | Repository-root path | Purpose |
+| --- | --- | --- |
+| Added | .github/workflows/react-ci.yml | Required React CI checks |
+| Modified | react-app/README.md | CI usage, hosting requirements, corrected merged record |
+| Modified | react-app/docs/MODERNIZATION-REPORT.md | Historical/current evidence separation, corrected manifest, release review |
+
+No application source, dependency manifest, lockfile, legacy site, or hosting configuration was changed. The actual merged backup deletion is now documented: PR #20 changed 41 paths, including deletion of `react-app/src/styles/home.css~`; `react-app/src/styles/home.css` remains present. The earlier 40-file statement was a pre-commit local inventory. Historical local recovery/evidence paths are ignored artifacts, not files included in GitHub PRs.
+
+### Workflow review
+
+[React CI](../../.github/workflows/react-ci.yml) triggers on pull requests targeting migration/react-vite or main, and pushes to either branch. It deliberately has no path filter so changes to original reference HTML used by the content tests are also checked.
+
+- Maintained **Node.js 26 LTS**, verified against the [Node release table](https://nodejs.org/en/about/previous-releases). The installed Vite engine accepts this major.
+- GitHub-hosted `ubuntu-latest`, a 15-minute timeout, superseded-run cancellation and a named job: `React checks (Node 26 LTS)`.
+- Official checkout **v7.0.1**, pinned to `3d3c42e5aac5ba805825da76410c181273ba90b1`; official setup-node **v7.2.0**, pinned to `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`. Tag-to-commit mappings and action.yml inputs/runtimes were fetched from the official repositories. Both actions use the Node 24 action runtime, supported by current hosted runners; the app runtime is separately selected as Node 26.
+- Only `contents: read` permission. Checkout credentials are not persisted; no publishing credentials or secrets are requested.
+- Shell steps default to Bash and `react-app`. Setup-node's `cache-dependency-path` is `react-app/package-lock.json` relative to the repository workspace, not the shell working directory. npm downloads are cached; node_modules is reinstalled by npm ci.
+- Required separate steps: npm ci, npm run lint, npm test, npm run build, npm audit. No continue-on-error or success-forcing condition is present. Any required command failure fails the job. Full dependency audit includes development tooling.
+- Full repository checkout is necessary because the tests compare React content with legacy HTML outside react-app.
+- No deployment, artifact publication or workflow triggered with pull_request_target is included.
+
+### Newly executed local verification
+
+These results were executed on **3 December 2026**, after adding the workflow. They are distinct from the 2 December modernization/security tables above. Environment: Windows, Node **26.13.0**, npm **11.10.0**.
+
+| Check | Exact new result |
+| --- | --- |
+| npm ci | Exit 0; 147 packages installed, 148 audited in 31s; 0 vulnerabilities |
+| npm run lint | Exit 0; no diagnostics |
+| npm test | Exit 0; 10 passed, 0 failed, 0 skipped |
+| npm run build | Exit 0; 119 modules; completed in 702ms |
+| npm audit | Exit 0; found 0 vulnerabilities |
+| npm audit --omit=dev | Exit 0; found 0 vulnerabilities |
+| Workflow YAML | YAML 1.2 strict single-document parse passed |
+| Workflow structural assertions | Passed: event branches, workspace paths, scripts, pinned action references, npm cache path, read-only permissions, timeout/concurrency configuration and no ignored command failures |
+| Direct route navigation and refresh | 12 passed, 0 failed on the local production preview |
+| Public/built assets | 4 passed: JavaScript, CSS, TEN logo and favicon; HTTP 200 with correct MIME types |
+| Browser runtime/local requests | 0 runtime exceptions; 0 failed local HTTP responses |
+| git diff --check | Exit 0 |
+
+Build output: HTML **1.22 kB (0.60 kB gzip)**; CSS **109.74 kB (20.78 kB gzip)**; JavaScript **339.71 kB (98.39 kB gzip)**. Current bundle names remain `index-vJDYyyZR.css` and `index-BoiAayWX.js`. This follow-up did not change app code. The larger historical interaction/axe suites were not rerun; their earlier results remain explicitly historical.
+
+The workflow parser/structural checks were local. A temporary external YAML CLI was used without modifying application dependencies. Official action refs/inputs were reviewed, but **no GitHub Actions run of this new workflow exists yet** because the changes are uncommitted and unpushed. Local validation does not prove a hosted Ubuntu CI result. No GitHub CI success badge or status is claimed.
+
+Local browser/evidence artifacts for this follow-up are under ignored `react-app/output/release-readiness/`. They include parsed workflow data and per-route direct/refresh results. A production-preview screenshot was saved under ignored output/playwright; no visual redesign was attempted.
+
+### Deployment review and remaining requirements
+
+Vite uses its React plugin with default base `/` and default output `dist`; no special hosting integration is configured. BrowserRouter derives its basename from Vite BASE_URL. Header/footer/emblem asset paths use BASE_URL, and the favicon uses Vite's %BASE_URL% substitution. The production build transformed the entry script to its hashed asset URL and served every tested asset successfully.
+
+Direct navigation **and refresh** were verified at /, /about, /services, /academy, /management and /contact via `vite preview` at http://127.0.0.1:4173. Preview supplies a local SPA fallback; this is not proof that a remote host has matching rewrites.
+
+Recommended host settings: project root **react-app**; install **npm ci**; build **npm run build**; publish **dist relative to that project root** (or react-app/dist if the host asks for a path relative to the repository root). Serve existing static files normally and route unmatched application URLs to index.html. Use HTTPS and verify deep links/refreshes after host setup. No backend, database or secret is required for this draft-only Contact form.
+
+No target host was specified and no host-specific config file exists, so **no host-specific file was added blindly**. A host that lacks automatic SPA history fallback will require a reviewed rewrite/fallback rule before deployment. Subdirectory hosting also needs a matching Vite --base and fallback inside that subdirectory; that mode was inspected in code, not smoke-tested in this follow-up. Vite preview is for local review, not the production server.
+
+Remaining gates: first real GitHub Actions run; selected-host fallback/base-path acceptance; previously documented manual accessibility, screen-reader, other-browser/physical-device and real mail/WhatsApp handoff checks. No local regression or security finding was found during this follow-up. The sandboxed initial remote check needed an approved read-only retry because of Windows credential-provider restrictions; it then verified the tip without altering refs.
+
+### Recommendation
+
+**READY TO OPEN A PULL REQUEST INTO migration/react-vite**, after owner review and an explicitly authorized commit/push. An actual passing GitHub Actions run is required before calling hosted CI verified. Maintain the app/hosting manual acceptance limits above. All three files remain locally available, uncommitted and unpushed; no PR, merge or deployment was performed.
