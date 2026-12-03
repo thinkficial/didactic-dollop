@@ -1,13 +1,13 @@
 /* Home page content and motion only; shared layout is in style.css. */
 .home-page {
-  --home-navy: #091529;
-  --home-navy-light: #122a48;
-  --home-blue: #075cb5;
-  --home-cyan: #a5e7ff;
-  --home-paper: #f3f7fb;
-  --home-white: #ffffff;
-  --home-ink: #18273a;
-  --home-muted: #506178;
+  --home-navy: var(--navy);
+  --home-navy-light: var(--navy-light);
+  --home-blue: var(--blue);
+  --home-cyan: var(--cyan);
+  --home-paper: var(--surface);
+  --home-white: var(--white);
+  --home-ink: var(--ink);
+  --home-muted: var(--muted);
 
   --home-silver: var(--home-paper);
   --home-line: color-mix(in srgb, var(--home-muted) 20%, var(--home-white));
@@ -1541,4 +1541,20 @@ html:has(.home-page) {
   .home-slider-controls {
     display: none !important;
   }
+}
+
+/* Refined hero scale and readable, stable service cards. */
+.home-page .home-hero h1 { font-size: clamp(2.65rem, 5.4vw, 5.4rem); line-height: 1.08; }
+.home-page .home-section { padding-block: var(--space-section); }
+.home-page .home-service-card { border-radius: var(--radius); box-shadow: none; }
+.home-page .home-network { filter: none; }
+.home-page .home-service-track { scroll-padding-inline: 2px; }
+.home-page .home-service-track:focus-visible { outline-offset: 4px; }
+@media (max-width: 620px) {
+  .home-page .home-hero h1 { font-size: clamp(2.45rem, 10vw, 3.6rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .home-marquee { width: 100%; }
+  .home-page .home-marquee-group { width: 100%; min-width: 0; flex-shrink: 1; }
 }

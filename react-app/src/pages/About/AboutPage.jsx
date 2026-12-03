@@ -1,11 +1,11 @@
 
 import { Link } from "react-router";
 import "../../styles/about.css";
+import MotionToggle from "../../components/layout/MotionToggle.jsx";
 
 export default function AboutPage() {
   return (
     <div className="about-page">
-      <main>
         {/* HERO */}
         <section className="page-hero">
           <div className="container">
@@ -19,6 +19,7 @@ export default function AboutPage() {
               Get to know Thinkficial Engineering Network and the values
               behind our work.
             </p>
+            <MotionToggle page="about" />
           </div>
 
           {/* ORBIT ANIMATION */}
@@ -189,7 +190,6 @@ export default function AboutPage() {
             </Link>
           </div>
         </section>
-      </main>
     </div>
   );
 }

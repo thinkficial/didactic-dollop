@@ -4,14 +4,14 @@
 ========================================= */
 
 .about-page {
-  --about-navy: #091529;
-  --about-navy-light: #122a48;
-  --about-blue: #075cb5;
-  --about-cyan: #a5e7ff;
-  --about-paper: #f3f7fb;
-  --about-white: #ffffff;
-  --about-ink: #18273a;
-  --about-muted: #506178;
+  --about-navy: var(--navy);
+  --about-navy-light: var(--navy-light);
+  --about-blue: var(--blue);
+  --about-cyan: var(--cyan);
+  --about-paper: var(--surface);
+  --about-white: var(--white);
+  --about-ink: var(--ink);
+  --about-muted: var(--muted);
   --about-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   margin: 0;
@@ -909,7 +909,6 @@ html:has(.about-page) {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
-    transform: none !important;
     filter: none !important;
   }
 
@@ -936,4 +935,29 @@ html:has(.about-page) {
 .about-page .page-hero .container,
 .about-page .about-orbit {
   background-color: transparent;
+}
+
+/* Hero follows the navigation and section content axis. */
+.about-page .page-hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  padding-inline: max(var(--gutter), calc((100% - var(--content-width)) / 2));
+  min-height: 600px; padding-block: 80px; gap: 40px;
+}
+.about-page .page-hero .container { width: 100%; margin: 0; }
+.about-page main h1 { font-size: clamp(2.5rem, 4.5vw, 4.4rem); line-height: 1.12; letter-spacing: -0.045em; }
+.about-page .section { padding-block: var(--space-section); }
+.about-page .about-orbit { margin-block: 0; }
+.about-page .card { box-shadow: none; border-radius: var(--radius); }
+.about-page .card:hover { transform: none; background: var(--about-white); border-color: var(--about-blue); box-shadow: none; }
+.about-page .card:hover h3 { color: var(--about-navy); }
+.about-page .card:hover p { color: var(--about-muted); }
+.about-page .highlight-panel { background: var(--surface); box-shadow: none; }
+.about-page .highlight-panel:hover { transform: none; box-shadow: none; }
+@media (max-width: 900px) {
+  .about-page .page-hero { display: flex; min-height: auto; padding-block: 64px 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-page .orbit-ring { transform: translate(-50%, -50%) !important; }
+  .about-page .orbit-ring-two { transform: translate(-50%, -50%) rotate(55deg) !important; }
+  .about-page .orbit-ring-three { transform: translate(-50%, -50%) rotate(-55deg) !important; }
 }

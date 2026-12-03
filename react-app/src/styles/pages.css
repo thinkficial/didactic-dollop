@@ -12,17 +12,17 @@
   background: #eaf4ff;
   border: 1px solid #d4e7fc;
 }
-.highlight-panel strong {
+.academy-page .highlight-panel strong {
   display: block;
   font-size: 1.3rem;
   margin-bottom: 10px;
 }
 
-.course-card {
+.academy-page .course-card {
   display: flex;
   flex-direction: column;
 }
-.course-card .course-label {
+.academy-page .course-card .course-label {
   color: var(--blue);
   font-size: 0.75rem;
   font-weight: 800;
@@ -30,18 +30,18 @@
   letter-spacing: 0.08em;
   margin-bottom: 8px;
 }
-.course-card p {
+.academy-page .course-card p {
   flex: 1;
 }
 
 @media (max-width: 800px) {
-  .about-layout {
+  .academy-page .about-layout {
     grid-template-columns: 1fr;
   }
 }
 
 /* 1. Smooth course card animation */
-.course-card {
+.academy-page .course-card {
   position: relative;
   transition:
     transform 0.3s ease,
@@ -49,14 +49,14 @@
     border-color 0.3s ease;
 }
 
-.course-card:hover {
+.academy-page .course-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 15px 35px rgba(9, 21, 41, 0.12);
   border-color: rgba(0, 123, 255, 0.35);
 }
 
 /* 2. Animated blue accent line */
-.course-card::before {
+.academy-page .course-card::before {
   content: "";
   position: absolute;
   top: 0;
@@ -70,88 +70,88 @@
   transition: transform 0.35s ease;
 }
 
-.course-card:hover::before {
+.academy-page .course-card:hover::before {
   transform: scaleX(1);
 }
 
 /* 3. Course heading animation */
-.course-card h3 {
+.academy-page .course-card h3 {
   transition: color 0.3s ease;
 }
 
-.course-card:hover h3 {
+.academy-page .course-card:hover h3 {
   color: #087bdf;
 }
 
 /* 4. Premium learning panel hover */
-.highlight-panel {
+.academy-page .highlight-panel {
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
 }
 
-.highlight-panel:hover {
+.academy-page .highlight-panel:hover {
   transform: translateY(-5px);
   box-shadow: 0 14px 32px rgba(9, 21, 41, 0.1);
 }
 
 /* 5. Subtle course label glow */
-.course-card .course-label {
+.academy-page .course-card .course-label {
   transition:
     color 0.3s ease,
     text-shadow 0.3s ease;
 }
 
-.course-card:hover .course-label {
+.academy-page .course-card:hover .course-label {
   text-shadow: 0 0 10px rgba(8, 123, 223, 0.2);
 }
 
 /* 6. Reduced-motion accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .course-card,
-  .course-card::before,
-  .course-card h3,
-  .course-card .course-label,
-  .highlight-panel {
+  .academy-page .course-card,
+  .academy-page .course-card::before,
+  .academy-page .course-card h3,
+  .academy-page .course-card .course-label,
+  .academy-page .highlight-panel {
     transition: none;
   }
 
-  .course-card:hover,
-  .highlight-panel:hover {
+  .academy-page .course-card:hover,
+  .academy-page .highlight-panel:hover {
     transform: none;
   }
 }
 
 /* 1. Smooth heading entrance */
-.academy-hero h1 {
+.academy-page .academy-hero h1 {
   animation: academyFadeUp 0.9s ease both;
   transition: text-shadow 0.35s ease;
 }
 
 /* Soft heading glow on hover */
-.academy-hero h1:hover {
+.academy-page .academy-hero h1:hover {
   text-shadow: 0 0 22px rgba(135, 206, 250, 0.3);
 }
 
 /* 2. Subtitle entrance */
-.academy-hero .lead {
+.academy-page .academy-hero .lead {
   animation: academyFadeUp 1s ease 0.15s both;
 }
 
 /* 3. Eyebrow text entrance */
-.academy-hero .eyebrow {
+.academy-page .academy-hero .eyebrow {
   animation: academyFadeUp 0.7s ease both;
 }
 
 /* 4. Premium button animation */
-.academy-hero .btn {
+.academy-page .academy-hero .btn {
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
   animation: academyFadeUp 1s ease 0.3s both;
 }
 
-.academy-hero .btn:hover {
+.academy-page .academy-hero .btn:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 25px rgba(0, 123, 255, 0.25);
 }
@@ -171,10 +171,21 @@
 
 /* 6. Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .academy-hero h1,
-  .academy-hero .lead,
-  .academy-hero .eyebrow,
-  .academy-hero .btn {
+  .academy-page .academy-hero h1,
+  .academy-page .academy-hero .lead,
+  .academy-page .academy-hero .eyebrow,
+  .academy-page .academy-hero .btn {
     animation: none;
   }
+}
+
+/* Course information stays readable at every width. */
+.academy-page .section { padding-block: var(--space-section); }
+.academy-page .course-card { padding: clamp(24px, 2.5vw, 32px); box-shadow: none; border-radius: var(--radius); }
+.academy-page .course-card h3 { font-size: 1.25rem; line-height: 1.35; }
+.academy-page .course-card p { color: var(--muted); margin-bottom: 0; }
+.academy-page .course-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.academy-page .highlight-panel:hover { transform: none; box-shadow: none; }
+@media (max-width: 800px) {
+  .academy-page .about-layout { grid-template-columns: 1fr; }
 }

@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router";
 
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
+import useRouteEffects from "../../hooks/useRouteEffects.js";
 
 const pageClasses = {
   "/": "home-page",
@@ -14,11 +15,13 @@ const pageClasses = {
 };
 
 export default function SiteLayout() {
-  const { pathname } = useLocation();
+  const [contactDraft, setContactDraft] = useState({ name: "", email: "", phone: "", message: "" });
+  const { pathname: routePath } = useLocation();
+  const pathname = routePath.replace(/\/+$/, "") || "/";
 
   const pageClass = pageClasses[pathname];
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!pageClass) return;
 
     document.body.classList.add(pageClass);
@@ -27,6 +30,7 @@ export default function SiteLayout() {
       document.body.classList.remove(pageClass);
     };
   }, [pageClass]);
+  useRouteEffects();
 
   const skipClass =
     pathname === "/"
@@ -41,10 +45,10 @@ export default function SiteLayout() {
         Skip to main content
       </a>
 
-      <Header />
+      <Header key={pathname} />
 
-      <main id="main-content">
-        <Outlet />
+      <main id="main-content" tabIndex={-1}>
+        <Outlet context={{ contactDraft, setContactDraft }} />
       </main>
 
       <Footer />

@@ -1,8 +1,7 @@
 
 import { Link } from "react-router";
 import "../../styles/services.css";
-import "../../styles/style.css";
-import "../../styles/pages.css";
+import MotionToggle from "../../components/layout/MotionToggle.jsx";
 import useServicesReveal from "../../hooks/useServicesReveal";
 
 export default function ServicesPage() {
@@ -87,6 +86,7 @@ export default function ServicesPage() {
 
         <div className="sv-container sv-hero-bottom">
           <span>BUILT AROUND YOUR AMBITION</span>
+          <MotionToggle page="services" />
           <a href="#our-services">
             SCROLL TO EXPLORE
             <span aria-hidden="true">↓</span>
@@ -95,7 +95,7 @@ export default function ServicesPage() {
       </section>
 
       {/* EXPERTISE TICKER */}
-      <div className="sv-ticker" aria-label="Our areas of expertise">
+      <div className="sv-ticker" aria-hidden="true">
         <div className="sv-ticker-track" aria-hidden="true">
           <span>TECHNOLOGY CONSULTING</span>
           <b>✳</b>

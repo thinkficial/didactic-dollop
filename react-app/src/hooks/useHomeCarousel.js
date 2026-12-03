@@ -23,9 +23,7 @@ export default function useHomeCarousel(prefersReducedMotion) {
 
     const limit = Math.max(0, track.scrollWidth - track.clientWidth);
 
-    const paddingLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-
-    const edgeTolerance = Math.ceil(paddingLeft) + 2;
+    const edgeTolerance = 3;
 
     const hasOverflow = limit > 3;
 
@@ -136,6 +134,12 @@ export default function useHomeCarousel(prefersReducedMotion) {
     if (event.key === "ArrowRight") {
       event.preventDefault();
       slide(1);
+    }
+    if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      const track = trackRef.current;
+      track?.scrollTo({ left: event.key === "Home" ? 0 : track.scrollWidth,
+        behavior: prefersReducedMotion ? "instant" : "smooth" });
     }
   };
 

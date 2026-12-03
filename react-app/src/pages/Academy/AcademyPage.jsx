@@ -2,6 +2,7 @@
 import { Link } from "react-router";
 import "../../styles/pages.css";
 import "../../styles/academy.css";
+import MotionToggle from "../../components/layout/MotionToggle.jsx";
 
 export default function AcademyPage() {
   return (
@@ -47,8 +48,7 @@ export default function AcademyPage() {
           {/* RIGHT SIDE: ANIMATED RINGS */}
           <div
             className="academy-visual"
-            role="img"
-            aria-label="Animated orbital rings around the TEN Academy emblem"
+            aria-hidden="true"
           >
             <div className="academy-orbit orbit-one"></div>
             <div className="academy-orbit orbit-two"></div>
@@ -71,12 +71,13 @@ export default function AcademyPage() {
 
         <div className="container academy-hero-bottom">
           <span>BUILT AROUND YOUR AMBITION</span>
+          <MotionToggle page="academy" />
           <span>SCROLL TO EXPLORE ↓</span>
         </div>
       </section>
 
       {/* MOVING HEADLINE STRIP */}
-      <div className="academy-ticker" aria-label="Academy training areas">
+      <section className="academy-ticker" aria-label="Academy training areas">
         <div className="academy-ticker-track">
           <div className="academy-ticker-group">
             <span>WEB DEVELOPMENT</span>
@@ -105,8 +106,7 @@ export default function AcademyPage() {
             <span>✦</span>
           </div>
         </div>
-      </div>
-
+      </section>
       {/* ABOUT THE ACADEMY */}
       <section className="section">
         <div className="container about-layout">
