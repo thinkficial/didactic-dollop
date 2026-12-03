@@ -277,7 +277,7 @@ export default function HomePage() {
           </button>
         </div>
       </section>
-      <div className="home-capabilities" aria-label="Our areas of expertise">
+      <section className="home-capabilities" aria-label="Our areas of expertise">
         <div className="home-marquee">
           <div className="home-marquee-group">
             <span>Technology Consulting</span>
@@ -306,7 +306,7 @@ export default function HomePage() {
             <i>✳</i>
           </div>
         </div>
-      </div>
+      </section>
       <section
         className="home-about home-section"
         id="our-approach"
@@ -531,7 +531,7 @@ export default function HomePage() {
               practical training that connects what you learn with what you can
               create.
             </p>
-            <Link className="home-button home-button-primary" to="academy.html">
+            <Link className="home-button home-button-primary" to="/academy">
               Explore The Academy
               <svg aria-hidden="true">
                 <use href="#icon-diagonal" />
@@ -559,7 +559,7 @@ export default function HomePage() {
               </span>
             </div>
             <div className="home-learning-paths">
-              <a href="academy.html" className="home-learning-path">
+              <Link to="/academy" className="home-learning-path">
                 <span className="home-path-icon">
                   <svg aria-hidden="true">
                     <use href="#icon-code" />
@@ -572,8 +572,8 @@ export default function HomePage() {
                 <svg className="home-path-arrow" aria-hidden="true">
                   <use href="#icon-diagonal" />
                 </svg>
-              </a>
-              <a href="academy.html" className="home-learning-path">
+              </Link>
+              <Link to="/academy" className="home-learning-path">
                 <span className="home-path-icon">
                   <svg aria-hidden="true">
                     <use href="#icon-research" />
@@ -586,8 +586,8 @@ export default function HomePage() {
                 <svg className="home-path-arrow" aria-hidden="true">
                   <use href="#icon-diagonal" />
                 </svg>
-              </a>
-              <a href="academy.html" className="home-learning-path">
+              </Link>
+              <Link to="/academy" className="home-learning-path">
                 <span className="home-path-icon">
                   <svg aria-hidden="true">
                     <use href="#icon-spark" />
@@ -600,7 +600,7 @@ export default function HomePage() {
                 <svg className="home-path-arrow" aria-hidden="true">
                   <use href="#icon-diagonal" />
                 </svg>
-              </a>
+              </Link>
             </div>
             <p className="home-course-note">
               Explore these and other training areas.
@@ -624,7 +624,7 @@ export default function HomePage() {
             </h2>
             <p>
               A project to build. A challenge to solve. A skill to learn.
-              <br className="home-desktop-break" />
+              {" "}<br className="home-desktop-break" />
               We’d love to hear what’s on your mind.
             </p>
           </div>

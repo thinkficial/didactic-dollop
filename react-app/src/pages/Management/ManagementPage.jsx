@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import "../../styles/management.css";
+import MotionToggle from "../../components/layout/MotionToggle.jsx";
 
 export default function ManagementPage() {
   return (
@@ -25,6 +26,7 @@ export default function ManagementPage() {
                 Meet Our Team <span>↗</span>
               </a>
             </div>
+            <MotionToggle page="management" />
 
             <div className="hero-bottom-note">
               <span className="status-dot"></span>
@@ -32,7 +34,7 @@ export default function ManagementPage() {
             </div>
           </div>
 
-          <div className="hero-visual">
+          <div className="hero-visual" aria-hidden="true">
             <div className="orbit orbit-one"></div>
             <div className="orbit orbit-two"></div>
             <div className="orbit orbit-three"></div>
@@ -255,7 +257,7 @@ export default function ManagementPage() {
       { /* CALL TO ACTION */ }
       <section className="management-cta">
         <div className="management-container cta-content">
-          
+
           <div>
             <p className="management-eyebrow">LET'S BUILD SOMETHING GREAT</p>
             <h2>Great ideas begin with <span>great people.</span></h2>
@@ -265,7 +267,7 @@ export default function ManagementPage() {
             </p>
           </div>
 
-          <Link href="contact.html" className="management-btn">
+          <Link to="/contact" className="management-btn">
             Contact Our Team <span>↗</span>
           </Link>
         </div>

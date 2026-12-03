@@ -8,7 +8,7 @@
    MAIN HERO BACKGROUND
    ========================================= */
 
-.academy-hero {
+.academy-page .academy-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -24,7 +24,7 @@
 
 /* SUBTLE TECHNOLOGY GRID */
 
-.academy-hero::before {
+.academy-page .academy-hero::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -38,7 +38,7 @@
 
 /* SOFT BLUE BACKGROUND GLOW */
 
-.academy-hero::after {
+.academy-page .academy-hero::after {
   content: "";
   position: absolute;
   width: 600px;
@@ -59,8 +59,8 @@
    Match the main website header container.
    ========================================= */
 
-.academy-hero .academy-hero-layout,
-.academy-hero .academy-hero-bottom {
+.academy-page .academy-hero .academy-hero-layout,
+.academy-page .academy-hero .academy-hero-bottom {
   width: min(1280px, calc(100% - 48px));
   max-width: 1280px;
   margin-inline: auto;
@@ -68,7 +68,7 @@
 
 /* HERO TWO-COLUMN LAYOUT */
 
-.academy-hero .academy-hero-layout {
+.academy-page .academy-hero .academy-hero-layout {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
@@ -78,7 +78,7 @@
 
 /* LEFT CONTENT */
 
-.academy-hero-copy {
+.academy-page .academy-hero-copy {
   position: relative;
   z-index: 2;
   min-width: 0;
@@ -86,7 +86,7 @@
 
 /* SMALL TOP LABEL */
 
-.academy-hero .academy-kicker {
+.academy-page .academy-hero .academy-kicker {
   color: #77e4ff;
   font-size: 0.8rem;
   font-weight: 800;
@@ -96,7 +96,7 @@
 
 /* BIG HEADLINE */
 
-.academy-hero .academy-hero-copy h1 {
+.academy-page .academy-hero .academy-hero-copy h1 {
   font-size: clamp(2.7rem, 5.5vw, 5.8rem);
   font-weight: 850;
   line-height: 1.06;
@@ -108,14 +108,14 @@
 
 /* CYAN HIGHLIGHTED WORDS */
 
-.academy-hero .academy-hero-copy h1 span {
+.academy-page .academy-hero .academy-hero-copy h1 span {
   display: block;
   color: #7ce5ff;
 }
 
 /* DESCRIPTION */
 
-.academy-hero .academy-hero-copy .lead {
+.academy-page .academy-hero .academy-hero-copy .lead {
   color: #bfd7f0;
   font-size: 1.08rem;
   line-height: 1.9;
@@ -124,7 +124,7 @@
 
 /* BUTTON ROW */
 
-.academy-hero .academy-actions {
+.academy-page .academy-hero .academy-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
@@ -133,7 +133,7 @@
 
 /* SHARED BUTTON TRANSITIONS */
 
-.academy-hero .academy-actions .btn {
+.academy-page .academy-hero .academy-actions .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -143,27 +143,27 @@
     box-shadow 0.3s ease;
 }
 
-.academy-hero .academy-actions .btn:hover {
+.academy-page .academy-hero .academy-actions .btn:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 28px rgba(0, 183, 255, 0.2);
 }
 
 /* SECOND BUTTON */
 
-.academy-hero .academy-btn-outline {
+.academy-page .academy-hero .academy-btn-outline {
   background: rgba(255, 255, 255, 0.035);
   color: #ffffff;
   border: 1px solid rgba(145, 205, 255, 0.35);
 }
 
-.academy-hero .academy-btn-outline:hover {
+.academy-page .academy-hero .academy-btn-outline:hover {
   color: #7ce5ff;
   border-color: #7ce5ff;
 }
 
 /* BOTTOM LABELS */
 
-.academy-hero-meta {
+.academy-page .academy-hero-meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -173,12 +173,12 @@
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.academy-hero-meta strong {
+.academy-page .academy-hero-meta strong {
   color: #7ce5ff;
   letter-spacing: 0.12em;
 }
 
-.academy-hero-meta span {
+.academy-page .academy-hero-meta span {
   color: #a0bad3;
   font-size: 0.7rem;
   font-weight: 700;
@@ -190,7 +190,7 @@
    Original design preserved
    ========================================= */
 
-.academy-visual {
+.academy-page .academy-visual {
   position: relative;
   width: 100%;
   height: 460px;
@@ -201,7 +201,7 @@
 
 /* ALL ORBIT RINGS */
 
-.academy-orbit {
+.academy-page .academy-orbit {
   transform: translate(-50%, -50%);
   position: absolute;
   top: 50%;
@@ -212,7 +212,7 @@
 
 /* FIRST ROTATING RING */
 
-.orbit-one {
+.academy-page .orbit-one {
   width: 340px;
   height: 340px;
   border: 1.5px solid rgba(101, 218, 255, 0.28);
@@ -223,7 +223,7 @@
 
 /* SECOND ROTATING RING */
 
-.orbit-two {
+.academy-page .orbit-two {
   width: 390px;
   height: 390px;
   border: 1px dashed rgba(101, 218, 255, 0.27);
@@ -233,7 +233,7 @@
 
 /* THIRD ELLIPTICAL RING */
 
-.orbit-three {
+.academy-page .orbit-three {
   width: 290px;
   height: 430px;
   border: 1.5px solid rgba(101, 218, 255, 0.55);
@@ -271,7 +271,7 @@
 
 /* CENTER TEN CIRCLE */
 
-.academy-emblem {
+.academy-page .academy-emblem {
   position: relative;
   z-index: 2;
   display: flex;
@@ -295,7 +295,7 @@
 
 /* INNER DOTTED CIRCLE */
 
-.academy-emblem::before {
+.academy-page .academy-emblem::before {
   content: "";
   position: absolute;
   inset: 20px;
@@ -303,14 +303,14 @@
   border-radius: 50%;
 }
 
-.academy-emblem strong {
+.academy-page .academy-emblem strong {
   color: #ffffff;
   font-size: 4.5rem;
   letter-spacing: -0.06em;
   line-height: 1;
 }
 
-.academy-emblem span {
+.academy-page .academy-emblem span {
   margin-top: 13px;
   color: #b8eaff;
   font-size: 0.6rem;
@@ -331,7 +331,7 @@
 
 /* FLOATING INFORMATION TAGS */
 
-.academy-float-tag {
+.academy-page .academy-float-tag {
   position: absolute;
   z-index: 3;
   padding: 14px 18px;
@@ -344,12 +344,12 @@
   animation: tenFloat 6s ease-in-out infinite;
 }
 
-.tag-one {
+.academy-page .tag-one {
   left: 0;
   bottom: 60px;
 }
 
-.tag-two {
+.academy-page .tag-two {
   right: 0;
   top: 30px;
   animation-delay: -2s;
@@ -357,7 +357,7 @@
 
 /* HERO BOTTOM */
 
-.academy-hero .academy-hero-bottom {
+.academy-page .academy-hero .academy-hero-bottom {
   display: flex;
   justify-content: space-between;
   gap: 20px;
@@ -373,7 +373,7 @@
    LIGHT BLUE MOVING HEADLINE STRIP
    ========================================= */
 
-.academy-ticker {
+.academy-page .academy-ticker {
   width: 100%;
   overflow: hidden;
   background: #7ce5ff;
@@ -381,20 +381,20 @@
   padding: 15px 0;
 }
 
-.academy-ticker-track {
+.academy-page .academy-ticker-track {
   display: flex;
   width: max-content;
   animation: academyMarquee 32s linear infinite;
 }
 
-.academy-ticker-group {
+.academy-page .academy-ticker-group {
   display: flex;
   align-items: center;
   flex: 0 0 auto;
   white-space: nowrap;
 }
 
-.academy-ticker-group span {
+.academy-page .academy-ticker-group span {
   display: inline-block;
   padding: 0 22px;
   font-size: 0.85rem;
@@ -415,7 +415,7 @@
 
 /* PAUSE HEADLINES ON HOVER */
 
-.academy-ticker:hover .academy-ticker-track {
+.academy-page .academy-ticker:hover .academy-ticker-track {
   animation-play-state: paused;
 }
 
@@ -424,20 +424,20 @@
    ========================================= */
 
 @media (max-width: 900px) {
-  .academy-hero .academy-hero-layout {
+  .academy-page .academy-hero .academy-hero-layout {
     grid-template-columns: 1fr;
     gap: 15px;
   }
 
-  .academy-hero {
+  .academy-page .academy-hero {
     padding-top: 65px;
   }
 
-  .academy-hero-meta {
+  .academy-page .academy-hero-meta {
     margin-top: 35px;
   }
 
-  .academy-visual {
+  .academy-page .academy-visual {
     height: 420px;
   }
 }
@@ -447,62 +447,62 @@
    ========================================= */
 
 @media (max-width: 520px) {
-  .academy-hero .academy-hero-layout,
-  .academy-hero .academy-hero-bottom {
+  .academy-page .academy-hero .academy-hero-layout,
+  .academy-page .academy-hero .academy-hero-bottom {
     width: calc(100% - 34px);
   }
 
-  .academy-hero {
+  .academy-page .academy-hero {
     padding: 55px 0 25px;
   }
 
-  .academy-hero .academy-hero-copy h1 {
+  .academy-page .academy-hero .academy-hero-copy h1 {
     font-size: clamp(2.5rem, 10vw, 3.5rem);
   }
 
-  .academy-hero .academy-hero-copy .lead {
+  .academy-page .academy-hero .academy-hero-copy .lead {
     font-size: 0.98rem;
     line-height: 1.75;
   }
 
-  .academy-visual {
+  .academy-page .academy-visual {
     height: 330px;
   }
 
-  .orbit-one {
+  .academy-page .orbit-one {
     width: 235px;
     height: 235px;
   }
 
-  .orbit-two {
+  .academy-page .orbit-two {
     width: 275px;
     height: 275px;
   }
 
-  .orbit-three {
+  .academy-page .orbit-three {
     width: 200px;
     height: 305px;
   }
 
-  .academy-emblem {
+  .academy-page .academy-emblem {
     width: 195px;
     height: 195px;
   }
 
-  .academy-emblem strong {
+  .academy-page .academy-emblem strong {
     font-size: 3.25rem;
   }
 
-  .academy-emblem span {
+  .academy-page .academy-emblem span {
     font-size: 0.44rem;
   }
 
-  .academy-float-tag {
+  .academy-page .academy-float-tag {
     font-size: 0.6rem;
     padding: 9px 10px;
   }
 
-  .academy-hero .academy-hero-bottom {
+  .academy-page .academy-hero .academy-hero-bottom {
     font-size: 0.58rem;
     letter-spacing: 0.05em;
   }
@@ -513,10 +513,23 @@
    ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .academy-orbit,
-  .academy-emblem,
-  .academy-float-tag,
-  .academy-ticker-track {
+  .academy-page .academy-orbit,
+  .academy-page .academy-emblem,
+  .academy-page .academy-float-tag,
+  .academy-page .academy-ticker-track {
     animation: none;
   }
+}
+
+.academy-page .academy-hero .academy-hero-copy h1 { font-size: clamp(2.5rem, 4.5vw, 4.4rem); font-weight: 700; }
+.academy-page .academy-hero-bottom { flex-wrap: wrap; gap: 14px; }
+.academy-page .academy-visual { min-width: 0; }
+.academy-page .academy-hero h1:hover { text-shadow: none; }
+
+/* Training areas remain available without a moving or clipped ticker. */
+@media (prefers-reduced-motion: reduce) {
+  .academy-page .academy-ticker-track { width: 100%; }
+  .academy-page .academy-ticker-group { flex-wrap: wrap; justify-content: center; width: 100%; white-space: normal; gap: 12px; }
+  .academy-page .academy-ticker-group span { padding-inline: 8px; }
+  .academy-page .academy-ticker-group[aria-hidden="true"] { display: none; }
 }

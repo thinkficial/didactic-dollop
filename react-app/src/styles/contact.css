@@ -1,13 +1,13 @@
 /* Contact page content and motion only; shared layout is in style.css. */
 .contact-page {
-  --contact-navy: #091529;
-  --contact-navy-light: #122a48;
-  --contact-blue: #075cb5;
-  --contact-cyan: #a5e7ff;
-  --contact-paper: #f3f7fb;
-  --contact-white: #ffffff;
-  --contact-ink: #18273a;
-  --contact-muted: #506178;
+  --contact-navy: var(--navy);
+  --contact-navy-light: var(--navy-light);
+  --contact-blue: var(--blue);
+  --contact-cyan: var(--cyan);
+  --contact-paper: var(--surface);
+  --contact-white: var(--white);
+  --contact-ink: var(--ink);
+  --contact-muted: var(--muted);
 
   --contact-line: color-mix(
     in srgb,
@@ -963,4 +963,17 @@ html:has(.contact-page) {
   .contact-enquiry-layout {
     grid-template-columns: 1fr;
   }
+}
+
+/* Inline validation, handoff recovery, and small-screen form rhythm. */
+.contact-page .contact-field-error { color: #a42525; font-size: 0.875rem; margin-top: 8px; }
+.contact-page .contact-field [aria-invalid="true"] { border-color: #a42525; }
+.contact-page .contact-draft-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--contact-blue); text-decoration: underline; }
+.contact-page .contact-form-panel { border-width: 1px; border-color: var(--line); box-shadow: var(--shadow); }
+.contact-page .contact-message-help { flex-wrap: wrap; gap: 6px 16px; }
+.contact-page .contact-questions p a { color: var(--contact-blue); text-decoration: underline; }
+@media (max-width: 375px) {
+  .contact-page .contact-form-panel { padding: 22px 18px; }
+  .contact-page .contact-field-row { grid-template-columns: 1fr; gap: 0; }
+  .contact-page .contact-form-actions > button { width: 100%; padding-inline: 12px; }
 }

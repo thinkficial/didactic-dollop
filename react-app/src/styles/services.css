@@ -1132,3 +1132,20 @@
     transition: none;
   }
 }
+
+/* Service names and actions carry the hierarchy. */
+.services-page { --sv-cyan: var(--cyan); --sv-ink: var(--ink); }
+.services-page .sv-section { padding-block: var(--space-section); }
+.services-page .sv-hero { padding-top: 72px; }
+.services-page .sv-hero-grid { min-height: 470px; }
+.services-page .sv-service { border-radius: var(--radius); }
+.services-page .sv-service:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.services-page .sv-audience:hover { transform: none; }
+.services-page .sv-hero-bottom { flex-wrap: wrap; gap: 16px; }
+.services-page .sv-service-link { min-height: 44px; }
+
+.services-page .sv-section-head > p,
+.services-page .sv-service-content > p,
+.services-page .sv-audience-number { color: var(--muted); }
+
+.services-page .sv-featured .sv-service-content > p { color: #dce8f4; }

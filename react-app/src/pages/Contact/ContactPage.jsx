@@ -1,140 +1,57 @@
 import { useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useOutletContext } from "react-router";
 
+import { buildContactDrafts, validateContact } from "../../data/contact.js";
 import useContactMotion from "../../hooks/useContactMotion.js";
 import "../../styles/contact.css";
 
 export default function ContactPage() {
   const formRef = useRef(null);
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
-
+  const { contactDraft: formData, setContactDraft: setFormData } = useOutletContext();
   const [status, setStatus] = useState("");
-
-  const {
-    paused,
-    setPaused,
-    reducedMotion,
-  } = useContactMotion();
+  const [errors, setErrors] = useState({});
+  const [draft, setDraft] = useState(null);
+  const { paused, setPaused, reducedMotion } = useContactMotion();
 
   function handleChange(event) {
-  const { name, value } = event.target;
-
-  event.target.setCustomValidity("");
-
-  setFormData((previous) => ({
-    ...previous,
-    [name]: value,
-  }));
-}
-
-function validateAndRead() {
-  const form = formRef.current;
-
-  if (!form) {
-    return null;
+    const { name, value } = event.target;
+    setFormData((previous) => ({ ...previous, [name]: value }));
+    setErrors((previous) => ({ ...previous, [name]: undefined }));
+    setStatus("");
+    setDraft(null);
   }
 
-  const fields = ["name", "email", "phone", "message"];
-
-  for (const name of fields) {
-    const field = form.elements.namedItem(name);
-
-    if (!field) {
-      return null;
+  function prepareDraft(channel) {
+    const nextErrors = validateContact(formData);
+    setErrors(nextErrors);
+    setDraft(null);
+    if (Object.keys(nextErrors).length) {
+      setStatus("Please correct the highlighted fields before preparing your draft.");
+      formRef.current.elements.namedItem(Object.keys(nextErrors)[0])?.focus();
+      return;
     }
-
-    field.setCustomValidity("");
-
-    if (!field.value.trim()) {
-      field.setCustomValidity(
-        "Please complete this field."
-      );
+    const url = buildContactDrafts(formData)[channel];
+    setDraft({ channel, url });
+    setStatus(channel === "email"
+      ? "Your email draft is ready. Review and send it in your email app. If it did not open, use the link below."
+      : "Your WhatsApp draft is ready. Review and press Send in WhatsApp. If it did not open, use the link below.");
+    if (channel === "email") {
+      // A real link also allows the browser and assistive technology to handle the protocol.
+      const link = document.createElement("a");
+      link.href = url;
+      link.click();
+    } else {
+      window.open(url, "_blank", "noopener,noreferrer");
     }
   }
 
-  if (!form.reportValidity()) {
-    return null;
+  function handleEmailSubmit(event) {
+    event.preventDefault();
+    prepareDraft("email");
   }
 
-  return {
-    name: formData.name.trim(),
-    email: formData.email.trim(),
-    phone: formData.phone.trim(),
-    message: formData.message.trim(),
-  };
-}
-
-function buildMessage(data) {
-  return (
-    `Hello Thinkficial Engineering Network,\n\n` +
-    `I am contacting you through your website.\n\n` +
-    `Name: ${data.name}\n` +
-    `Email: ${data.email}\n` +
-    `Phone: ${data.phone}\n\n` +
-    `Message:\n${data.message}`
-  );
-}
-
-function handleEmailSubmit(event) {
-  event.preventDefault();
-
-  const data = validateAndRead();
-
-  if (!data) {
-    return;
-  }
-
-  const destinationEmail =
-    "thinkficialengineeringnetwork@gmail.com";
-
-  const subject = encodeURIComponent(
-    "TEN Website Enquiry"
-  );
-
-  const body = encodeURIComponent(
-    buildMessage(data)
-  );
-
-  setStatus(
-    "Your email application will open. Please review and send the draft yourself."
-  );
-
-  window.location.href =
-    `mailto:${destinationEmail}?subject=${subject}&body=${body}`;
-}
-
-function handleWhatsAppClick() {
-  const data = validateAndRead();
-
-  if (!data) {
-    return;
-  }
-
-  const destinationWhatsApp = "2349082965308";
-
-  const message = encodeURIComponent(
-    buildMessage(data)
-  );
-
-  const url =
-    `https://wa.me/${destinationWhatsApp}?text=${message}`;
-
-  setStatus(
-    "WhatsApp will open with a prepared message. Please press Send there."
-  );
-
-  window.open(
-    url,
-    "_blank",
-    "noopener,noreferrer"
-  );
-}
+  function handleWhatsAppClick() { prepareDraft("whatsapp"); }
   return (
     <>
       {/* CONTACT ICONS */}
@@ -268,7 +185,6 @@ function handleWhatsAppClick() {
                 href="https://wa.me/2349082965308"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={handleWhatsAppClick}
                 ><span className="contact-method-icon"
                   ><svg aria-hidden="true"><use href="#icon-chat" /></svg></span
                 ><span className="contact-method-copy"
@@ -286,10 +202,10 @@ function handleWhatsAppClick() {
                 Academy.
               </p>
               <div>
-                <Link to="services.html"
+                <Link to="/services"
                   >Our Services
                   <svg aria-hidden="true"><use href="#icon-arrow" /></svg></Link
-                ><Link to="academy.html"
+                ><Link to="/academy"
                   >TEN Academy
                   <svg aria-hidden="true"><use href="#icon-arrow" /></svg
                 ></Link>
@@ -330,11 +246,15 @@ function handleWhatsAppClick() {
                     name="name"
                     type="text"
                     autoComplete="name"
+                    maxLength={120}
                     placeholder="Your full name"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-errormessage={errors.name ? "name-error" : undefined}
                     value={formData.name}
                     onChange={handleChange}
                     required
                   />
+                  {errors.name && <p className="contact-field-error" id="name-error">{errors.name}</p>}
                 </div>
                 <div className="contact-field">
                   <label htmlFor="email">Email Address</label
@@ -345,10 +265,13 @@ function handleWhatsAppClick() {
                     autoComplete="email"
                     maxLength={254}
                     placeholder="you@example.com"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-errormessage={errors.email ? "email-error" : undefined}
                     value={formData.email}
                     onChange={handleChange}
                     required
                   />
+                  {errors.email && <p className="contact-field-error" id="email-error">{errors.email}</p>}
                 </div>
               </div>
               <div className="contact-field">
@@ -361,9 +284,12 @@ function handleWhatsAppClick() {
                   maxLength={35}
                   placeholder="Include your country code"
                   required
-                  value={formData.phone}
+                  aria-invalid={Boolean(errors.phone)}
+                    aria-errormessage={errors.phone ? "phone-error" : undefined}
+                    value={formData.phone}
                   onChange={handleChange}
                 />
+                  {errors.phone && <p className="contact-field-error" id="phone-error">{errors.phone}</p>}
               </div>
               <div className="contact-field">
                 <label htmlFor="message">What do you have in mind?</label
@@ -375,11 +301,14 @@ function handleWhatsAppClick() {
                   placeholder="Tell us about your project, training enquiry or the challenge you’d like help with…"
                   aria-describedby="message-hint message-count"
                   required
-                  value={formData.message}
+                  aria-invalid={Boolean(errors.message)}
+                    aria-errormessage={errors.message ? "message-error" : undefined}
+                    value={formData.message}
                   onChange={handleChange}
                 ></textarea>
+                  {errors.message && <p className="contact-field-error" id="message-error">{errors.message}</p>}
                 <div className="contact-message-help">
-                  <span id="message-count"
+                  <span id="message-hint"
                     >A little context is a good start.</span
                   ><span id="message-count">{formData.message.length} / 2000</span>
                 </div>
@@ -389,7 +318,7 @@ function handleWhatsAppClick() {
                   className="contact-button contact-button-primary"
                   type="submit"
                 >
-                  Send To Email
+                  Prepare Email
                   <svg aria-hidden="true">
                     <use href="#icon-mail" />
                   </svg></button
@@ -399,7 +328,7 @@ function handleWhatsAppClick() {
                   id="whatsappBtn"
                   onClick={handleWhatsAppClick}
                 >
-                  Send To WhatsApp
+                  Prepare WhatsApp
                   <svg aria-hidden="true"><use href="#icon-chat" /></svg>
                 </button>
               </div>
@@ -419,6 +348,10 @@ function handleWhatsAppClick() {
               >
                 {status}
               </p>
+              {draft && <a className="contact-draft-link" href={draft.url}
+                target={draft.channel === "whatsapp" ? "_blank" : undefined} rel="noopener noreferrer">
+                Open {draft.channel === "email" ? "email" : "WhatsApp"} draft
+              </a>}
             </form>
           </div>
         </div>
@@ -451,7 +384,7 @@ function handleWhatsAppClick() {
               <p>
                 Absolutely. Tell us the skills you’re interested in and what
                 you’d like to achieve. You can also
-                <a href="academy.html">explore TEN Academy</a> before getting in
+                <Link to="/academy">explore TEN Academy</Link> before getting in
                 touch. Contact TEN to confirm current courses and availability.
               </p>
             </details>
