@@ -6,7 +6,7 @@ Thinkficial Engineering Network's six-page React migration. The original HTML, C
 
 React 19, React Router 8, Vite 8, JavaScript/JSX and CSS. Dependency versions are governed by package.json and package-lock.json. No UI framework, animation package, backend or TypeScript migration was added.
 
-Use a Node version satisfying the installed Vite engine (`^20.19.0 || >=22.12.0`); this review used Node 26.13.0.
+Use the maintained Node.js **26 LTS** line, matching CI and the locally verified runtime (26.13.0). It satisfies the installed Vite engine (`^20.19.0 || >=22.12.0`).
 
 ```powershell
 cd react-app
@@ -21,6 +21,16 @@ npm audit --omit=dev
 ```
 
 `npm test` uses Node's built-in test runner. No test dependency is required. It verifies contact validation and Unicode-safe email/WhatsApp URL generation, plus original course descriptions, team names/roles and Services headings.
+
+## Continuous integration
+
+The repository-root workflow [React CI](../.github/workflows/react-ci.yml) runs on pull requests targeting `migration/react-vite` or `main`, and on pushes to either branch. It uses Node.js 26 LTS on `ubuntu-latest` and runs these required steps in `react-app`: `npm ci`, `npm run lint`, `npm test`, `npm run build`, and `npm audit`. Each step fails the job on a nonzero exit code; no failures are ignored and no deployment step exists.
+
+The official checkout v7.0.1 and setup-node v7.2.0 releases are pinned by full commit SHA. Permissions are limited to `contents: read`, checkout credentials are not persisted, superseded runs are cancelled, and the job has a 15-minute timeout. setup-node caches npm downloads using `react-app/package-lock.json` relative to the repository root; it does not cache node_modules. Run defaults apply to shell steps, while action/cache paths remain relative to the workspace root. The whole repository is checked out because the content-parity tests read the original HTML reference files outside react-app.
+
+Local syntax/configuration validation and local command results do **not** establish that GitHub CI passed. The first real Actions result is pending until the changes are reviewed, committed/pushed, and used in a PR to a configured target. After that first successful run, repository maintainers can make `React checks (Node 26 LTS)` a required branch-protection check. No repository settings were changed here.
+
+Node support was checked against the [official release table](https://nodejs.org/en/about/previous-releases); action inputs/runtimes and pinned release commits were checked against the official [checkout](https://github.com/actions/checkout/releases/tag/v7.0.1) and [setup-node](https://github.com/actions/setup-node/releases/tag/v7.2.0) sources.
 
 ## Architecture
 
@@ -104,11 +114,15 @@ Coverage includes 320, 375, 430, 768, 1024, 1440 and 1920px; routes and repeated
 - Serve actual static assets normally; rewrite unmatched application URLs to `index.html` so direct route visits and refreshes work.
 - Default Vite base is `/`. For a subdirectory deployment, set a matching Vite base at build time (`npm run build -- --base=/ten/`); BrowserRouter uses that base and shared asset URLs follow it. Configure the fallback inside the same subdirectory.
 - Use HTTPS. Do not expose the development server as production hosting. No environment secrets or backend services are needed.
-- Hosting rewrites have deliberately not been guessed or deployed. Verify the chosen host's direct `/contact`, legacy URLs and assets after configuration.
+- No target hosting provider is selected, so no host-specific file was added. A provider that does not supply an SPA fallback automatically must be configured to rewrite unmatched application paths to index.html before deployment. Local Vite preview fallback does not configure a remote host. Verify every direct route/refresh, legacy URL and asset after the host is selected.
 - The React-only deployment does not publish the legacy root website. Legacy HTML is reference material, not the deploy entry.
+
+## Merged modernization record
+
+[PR #20](https://github.com/thinkficial/didactic-dollop/pull/20) is merged into `migration/react-vite` at `4153953`. Its actual scope is **41 paths: 27 modified, 13 added, one deleted**. The deletion is `src/styles/home.css~`, an unused editor backup; `src/styles/home.css` remains intact. The corrected complete manifest is in the modernization report. The earlier 40-file count described the pre-commit local snapshot, before this deletion was included.
 
 ## Review status and limitations
 
-See `docs/MODERNIZATION-REPORT.md` for the audit, changes, final acceptance evidence and remaining manual checks. Final security acceptance copied the minimal reviewed lockfile fix from security commit `d73dbfb`: cross-spawn 7.0.6 -> 7.1.2. Both full and production-only npm audits now report zero vulnerabilities, and local quality/browser regressions pass. No dependency ranges or other locked versions changed. The original modernization work is protected in an ignored recovery snapshot documented in the report. The local production candidate is ready for review; host/device and manual accessibility acceptance remain outstanding.
+See `docs/MODERNIZATION-REPORT.md` for the audit, changes, final acceptance evidence and remaining manual checks. Final security acceptance copied the minimal reviewed lockfile fix from security commit `d73dbfb`: cross-spawn 7.0.6 -> 7.1.2. The 2 December security acceptance recorded zero vulnerabilities and passing local quality/browser regressions. Newly executed 3 December CI/release checks are listed separately in the report. No dependency ranges or other locked versions changed. The original modernization work is protected in an ignored recovery snapshot documented in the report. The CI follow-up is prepared on codex/react-ci-release-readiness for review into migration/react-vite; an actual GitHub Actions run, host/device checks and manual accessibility acceptance remain outstanding.
 
 Local Chromium verification is separate from Safari, Firefox, assistive technology, physical mobile devices and a live-host acceptance test. External fonts depend on connectivity; system fallbacks remain usable. Owner confirmation of course availability, names, roles and contact information is still required before publication; none was invented here.
