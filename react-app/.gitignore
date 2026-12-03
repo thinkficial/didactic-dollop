@@ -24,3 +24,6 @@ output/
 *.njsproj
 *.sln
 *.sw?
+
+# Editor backup files, including temporary stylesheet copies
+*~
